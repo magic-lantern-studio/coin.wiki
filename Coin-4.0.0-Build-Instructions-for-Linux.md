@@ -33,10 +33,10 @@ $ dpkg -s libboost-dev | grep Version
 
 # Download the Source
 
-The Coin 3D 4.0.0 source code resides on Github (https://github.com/coin3d/coin). It is in a Git repository and the following command can be used to retrieve the source:
+The Coin 4.0.0 source code resides on Github (https://github.com/magic-lantern-studio/coin). It is in a Git repository and the following command can be used to retrieve the source:
 
 ````
-$ git clone --recurse-submodules https://github.com/coin3d/coin coin
+$ git clone --recurse-submodules https://github.com/magic-lantern-studio/coin coin
 ````
 
 The tip of the source tree will be cloned into the _coin_ directory.
