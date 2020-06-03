@@ -36,10 +36,10 @@ $ dpkg -s libboost-dev | grep Version
 The Coin 4.0.0 source code resides on Github (https://github.com/magic-lantern-studio/coin). It is in a Git repository and the following command can be used to retrieve the source:
 
 ````
-$ git clone --recurse-submodules https://github.com/magic-lantern-studio/coin coin
+$ git clone --recurse-submodules --branch magiclantern https://github.com/magic-lantern-studio/coin coin
 ````
 
-The tip of the source tree will be cloned into the _coin_ directory.
+The source tree will be cloned into the _coin_ directory. Also, the branch will be set to _magiclantern_, bringing in all the modifications made to support the Magic Lantern projects.
 
 # Run CMake
 
