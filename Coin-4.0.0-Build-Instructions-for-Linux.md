@@ -13,7 +13,7 @@ This page describes how to build Coin v4.0.0 for the Ubuntu 18.04 LTS platform. 
 Install the required tools and development libraries:
 
 ````
-$ sudo apt-get install git g++ mesa-common-dev libglu1-mesa-dev freeglut3-dev autoconf autogen doxygen cmake
+sudo apt-get install git g++ mesa-common-dev libglu1-mesa-dev freeglut3-dev autoconf autogen doxygen cmake
 ````
 
 ## Install Boost Libraries
@@ -21,14 +21,14 @@ $ sudo apt-get install git g++ mesa-common-dev libglu1-mesa-dev freeglut3-dev au
 Install the dependent Boost libraries:
 
 ````
-$ sudo apt install libboost-dev
-$ sudo apt install libboost-all-dev
+sudo apt install libboost-dev
+sudo apt install libboost-all-dev
 ````
 
 To validate that Boost has been installed correctly, run:
 
 ````
-$ dpkg -s libboost-dev | grep Version
+dpkg -s libboost-dev | grep Version
 ````
 
 # Download the Source
@@ -36,7 +36,7 @@ $ dpkg -s libboost-dev | grep Version
 The Coin 4.0.0 source code resides on Github (https://github.com/magic-lantern-studio/coin). It is in a Git repository and the following command can be used to retrieve the source:
 
 ````
-$ git clone --recurse-submodules --branch magiclantern https://github.com/magic-lantern-studio/coin coin
+git clone --recurse-submodules --branch magiclantern https://github.com/magic-lantern-studio/coin coin
 ````
 
 The source tree will be cloned into the _coin_ directory. Also, the branch will be set to _magiclantern_, bringing in all the modifications made to support the Magic Lantern projects.
@@ -46,7 +46,7 @@ The source tree will be cloned into the _coin_ directory. Also, the branch will 
 Use _cmake_ to generate a build environment with UNIX Makefiles.
 
 ````
-$ cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF
+cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF
 ````
 
 This will create a **coin_build** directory containing the build Makefile hierarchy.
@@ -56,8 +56,8 @@ This will create a **coin_build** directory containing the build Makefile hierar
 Build the Coin library, **libCoin.so**:
 
 ````
-$ cd coin_build
-$ make
+cd coin_build
+make
 ````
 
 # Install Coin
@@ -65,7 +65,7 @@ $ make
 To install the library, header files and documentation, do the following:
 
 ````
-$ make install
+make install
 ````
 
 The library will be installed in _/usr/local/lib/libCoin.so_. The header files will be installed in the _/usr/local/include_ directory. HTML pages are populated in the _/usr/local/share/doc/coin/html_ directory. The manual pages are installed into _/usr/local/man_.
