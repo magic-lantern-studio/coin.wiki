@@ -12,9 +12,11 @@ This page describes how to build Coin v4.0.0 for the Macintosh OS platform. Thes
 
 Install the required tools and development libraries:
 
+* Git
 * Xcode
 * Cmake
 * brew
+* Doxygen
 
 ## Install Boost Libraries
 
