@@ -14,7 +14,7 @@ Install the required tools and development libraries:
 
 * Git
 * Xcode
-* Cmake
+* CMake
 * brew
 * Doxygen
 
