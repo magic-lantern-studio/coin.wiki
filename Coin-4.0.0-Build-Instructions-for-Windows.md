@@ -2,7 +2,9 @@ This page describes how to build Coin v4.0.0 for the Windows 10 platform. These 
 
 ## Table of Contents
 * [Build Dependencies](#build-dependencies)
+  * [Install CMake](#install-cmake)
   * [Install Boost Libraries](#install-boost-libraries)
+  * [Install Doxygen](#install-doxygen)
 * [Download the Source](#download-the-source)
 * [Run CMake](#run-cmake)
 * [Build Coin](#build-coin)
@@ -19,13 +21,17 @@ Install the required tools and development libraries:
 * Boost Libraries
 * Doxygen
 
-## Install Boost Libraries
+## Install CMake
+TBD
 
-Install the dependent Boost libraries:
+## Install Boost Libraries
 
 Download the Boost installation package, _**boost_1_66_0-msvc-14.1-64.exe**_, from [SourceForge](https://sourceforge.net/projects/boost/files/boost-binaries/1.66.0/).
 
 Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\local**_. The libraries and header files should then be installed in the _**C:\local\boost_1_66_0**_ directory.
+
+## Install Doxygen
+TBD
 
 # Download the Source
 
@@ -45,11 +51,11 @@ Use _cmake_ to generate a build environment with Visual Studio solutions and pro
 cmake -Hcoin -Bcoin_build -G "Visual Studio 14 2015" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF
 ````
 
-This will create a **coin_build** directory containing the build Makefile hierarchy.
+This will create a _**coin_build**_ directory containing the build Makefile hierarchy.
 
 # Build Coin
 
-Build the Coin library, **Coin.dll**:
+Build the Coin library, **Coin4.dll**:
 
 ````
 cmake --build coin_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
@@ -63,7 +69,7 @@ To install the library, header files and documentation, do the following:
 cmake --build coin_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount
 ````
 
-The library will be installed in _C:\Coin3D\lib\Coin.dll_. The header files will be installed in the _C:\Coin3D\include_ directory. HTML pages are populated in the _???_ directory. The manual pages are installed into _???_.
+The library will be installed in _C:\Coin3D\bin\Coin4.dll_. The header files will be installed in the _C:\Coin3D\include_ directory. HTML pages are populated in the _???_ directory. The manual pages are installed into _???_.
 
 # Build CMake Package
 
