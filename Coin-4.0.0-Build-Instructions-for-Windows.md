@@ -31,7 +31,10 @@ Download the Boost installation package, _**boost_1_66_0-msvc-14.1-64.exe**_, fr
 Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\local**_. The libraries and header files should then be installed in the _**C:\local\boost_1_66_0**_ directory.
 
 ## Install Doxygen
-TBD
+
+Download the Doxygen installation package, _**doxygen-1.9.3-setup.exe**_, from https://www.doxygen.nl/download.html.
+
+Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\Program Files\doxygen**_.
 
 # Download the Source
 
