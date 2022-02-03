@@ -21,5 +21,5 @@ This version of Coin should work independently of Magic Lantern and may be used 
 To build Coin, please use the following instructions:
 
 * [[Coin 4.0.0 Build Instructions for Linux]]
-* Coin3D Build Instructions for Windows - TBD
-* Coin3D Build Instructions for Mac - TBD
+* [[Coin 4.0.0 Build Instructions for Windows]]
+* [[Coin 4.0.0 Build Instructions for Mac OS]]
