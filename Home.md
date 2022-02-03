@@ -22,4 +22,4 @@ To build Coin, please use the following instructions:
 
 * [[Coin 4.0.0 Build Instructions for Linux]]
 * [[Coin 4.0.0 Build Instructions for Windows]]
-* [[Coin 4.0.0 Build Instructions for Mac OS]]
+* [[Coin 4.0.0 Build Instructions for MacOS]]
