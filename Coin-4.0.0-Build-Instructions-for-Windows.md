@@ -1,1 +1,75 @@
-yada
+This page describes how to build Coin v4.0.0 for the Windows 10 platform. These instructions use the new CMake build environment (autoconf support has been deprecated). Original instructions may be found on the [BuildWithCMake](https://github.com/coin3d/coin/wiki/BuildWithCMake) wiki page in the coin project.
+
+## Table of Contents
+* [Build Dependencies](#build-dependencies)
+  * [Install Boost Libraries](#install-boost-libraries)
+* [Download the Source](#download-the-source)
+* [Run CMake](#run-cmake)
+* [Build Coin](#build-coin)
+* [Install Coin](#install-coin)
+* [Build CMake Package](#build-cmake-package)
+
+# Build Dependencies
+
+Install the required tools and development libraries:
+
+* Git
+* Microsoft Visual Studio 2017
+* CMake
+* Boost Libraries
+* Doxygen
+
+## Install Boost Libraries
+
+Install the dependent Boost libraries:
+
+````
+brew install boost
+````
+
+# Download the Source
+
+The Coin 4.0.0 source code resides on Github (https://github.com/magic-lantern-studio/coin). It is in a Git repository and the following command can be used to retrieve the source:
+
+````
+git clone --recurse-submodules --branch magiclantern https://github.com/magic-lantern-studio/coin coin
+````
+
+The source tree will be cloned into the _coin_ directory. Also, the branch will be set to _magiclantern_, bringing in all the modifications made to support the Magic Lantern projects.
+
+# Run CMake
+
+Use _cmake_ to generate a build environment with Visual Studio solutions and projects.
+
+````
+cmake -Hcoin -Bcoin_build -G "Visual Studio 14 2015" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF
+````
+
+This will create a **coin_build** directory containing the build Makefile hierarchy.
+
+# Build Coin
+
+Build the Coin library, **Coin.dll**:
+
+````
+cmake --build coin_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
+````
+
+# Install Coin
+
+To install the library, header files and documentation, do the following:
+
+````
+cmake --build coin_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount
+````
+
+The library will be installed in _C:\Coin3D\lib\Coin.dll_. The header files will be installed in the _C:\Coin3D\include_ directory. HTML pages are populated in the _???_ directory. The manual pages are installed into _???_.
+
+# Build CMake Package
+
+To create a package description for CMake, do the following:
+
+````
+cd coin_build/cpack.d
+cpack --config windows.cmake
+````
