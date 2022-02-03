@@ -23,9 +23,9 @@ Install the required tools and development libraries:
 
 Install the dependent Boost libraries:
 
-````
-brew install boost
-````
+Download the Boost installation package, _**boost_1_66_0-msvc-14.1-64.exe**_, from [SourceForge](https://sourceforge.net/projects/boost/files/boost-binaries/1.66.0/).
+
+Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\local**_. The libraries and header files should then be installed in the _**C:\local\boost_1_66_0**_ directory.
 
 # Download the Source
 
