@@ -17,12 +17,15 @@ Install the required tools and development libraries:
 
 * Git
 * Microsoft Visual Studio 2017
-* CMake
-* Boost Libraries
-* Doxygen
+* CMake v3.22.2
+* Boost Libraries v1.66.0
+* Doxygen v1.9.3
 
 ## Install CMake
-TBD
+
+Download the CMake installation package, _**cmake-3.22.2-windows-x86_64.msi**_, from [cmake.org](https://cmake.org/download/).
+
+Execute the package and follow the instructions in the installer. Use the default installation directory.
 
 ## Install Boost Libraries
 
@@ -51,7 +54,7 @@ The source tree will be cloned into the _coin_ directory. Also, the branch will 
 Use _cmake_ to generate a build environment with Visual Studio solutions and projects.
 
 ````
-cmake -Hcoin -Bcoin_build -G "Visual Studio 14 2015" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF
+cmake -Hcoin -Bcoin_build -G "Visual Studio 15 2017" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF
 ````
 
 This will create a _**coin_build**_ directory containing the build Makefile hierarchy.
