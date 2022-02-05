@@ -25,7 +25,7 @@ Install the required tools and development libraries:
 
 Download the CMake installation package, _**cmake-3.22.2-windows-x86_64.msi**_, from [cmake.org](https://cmake.org/download/).
 
-Execute the package and follow the instructions in the installer. Use the default installation directory.
+Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\Program Files\CMake**_.
 
 ## Install Boost Libraries
 
