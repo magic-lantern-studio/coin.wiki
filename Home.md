@@ -8,7 +8,7 @@ coin is Free Software, published under the [BSD 3-clause license](http://opensou
 
 From 1998 to 2011 Coin3D was developed and maintained by Systems in Motion (SIM), later renamed to Kongsberg SIM, later merged into the parent company Kongsberg Oil & Gas Technologies (Kongsberg). During this period Coin3D was available under a dual licensing scheme, offering the choice between GPL or a Professional Edition License. Mid-2011, Kongsberg decided to end Coin3D as a commercial product due to diminishing demand and changing business focus. As a service to the user community Kongsberg re-licensed Coin3D under the BSD 3-clause license.
 
-The old web site www.coin3d.org has been shut down and no longer activate. The [Bitbucket web site](https://bitbucket.org/Coin3D/coin/wiki/Home) has also been deprecated with the source now being hosted on the [Github web site](https://github.com/coin3d/coin).
+The [Bitbucket web site](https://bitbucket.org/Coin3D/coin/wiki/Home) has been deprecated with the source now being hosted on the [Github web site](https://github.com/coin3d/coin).
 
 ## Wizzer Works Offering
 
@@ -23,3 +23,7 @@ To build Coin, please use the following instructions:
 * [[Coin 4.0.0 Build Instructions for Linux]]
 * [[Coin 4.0.0 Build Instructions for Windows]]
 * [[Coin 4.0.0 Build Instructions for MacOS]]
+
+## Documentation
+
+Documentation can be found at www.coin3d.org as well as this project wiki. 
