@@ -23,4 +23,12 @@ The following dependencies have been identified:
 
 To build the EGL-enabled software, use the **COIN_BUILD_EGL** option to force an EGL build.
 
-TBD - provide explicit details here.
+````
+cmake -Hcoin -Bcoin_egl_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DCOIN_BUILD_EGL
+````
+then compile
+
+````
+cd coin_egl_build
+make
+````
