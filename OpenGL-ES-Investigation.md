@@ -23,7 +23,9 @@ The following dependencies have been identified:
 
 To build the EGL-enabled software, use the **COIN_BUILD_EGL** option to force an EGL build.
 
-### Download Source
+### Download the Source
+
+To retrieve the source, do the following:
 
 ````
 git clone --recurse-submodules --branch glue_egl https://github.com/magic-lantern-studio/coin coin
@@ -31,14 +33,16 @@ git clone --recurse-submodules --branch glue_egl https://github.com/magic-lanter
 
 The source tree will be cloned into the _coin_ directory. Also, the branch will be set to _glue_egl_, bringing in all the modifications made to support EGL.
 
-### CMake Makefiles
+### Run CMake
 
-Use cmake to generate the Unix Makefiles with the 
+Use cmake to generate the Unix Makefiles with the following command:
 
 ````
 cmake -Hcoin -Bcoin_egl_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DCOIN_BUILD_EGL
 ````
-#### Compile Source
+#### Build Coin for EGL
+
+Compile the source using the cmake generated environment:
 
 ````
 cd coin_egl_build
