@@ -1,14 +1,25 @@
-This page captures information on how to directly support OpenGL ES and EGL in Coin3D. This is a Work-In-Progress.
+This page captures information on how to directly support OpenGL ES and EGL in Coin3D. This is a Work-In-Progress; it is derived from the work begun by [epuzanov](https://github.com/epuzanov/coin/tree/glue_egl). The POC is targeting the Ubuntu 22.04 LTS 64-bit platform.
 
 # Resources
 
-TBD
+* [Initial Investigation](https://github.com/epuzanov/coin/tree/glue_egl)
 
 # EGL Branch
 
 The branch, **glue_egl**, provides modifications to the coin **master** branch to enable EGL support.
 
 # Build Instructions
+
+This section describes how to build coin with EGL support.
+
+## Dependencies
+
+The following dependencies have been identified:
+
+* Ubuntu 22.04 LTS 64-bit platform
+* TBD - put packages here (sudo apt install xxx)
+
+## Details
 
 To build the EGL-enabled software, use the **COIN_BUILD_EGL** option to force an EGL build.
 
