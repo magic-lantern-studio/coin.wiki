@@ -23,6 +23,7 @@ sudo apt-get install git build-essential libwayland-dev glmark2-wayland mesa-uti
 sudo apt-get install g++ mesa-common-dev libglu1-mesa-dev freeglut3-dev autoconf autogen doxygen cmake
 sudo apt-get install libboost-dev libboost-all-dev
 ````
+ * Qt v5.15.2
 
 ## Details
 
