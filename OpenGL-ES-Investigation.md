@@ -17,7 +17,12 @@ This section describes how to build coin with EGL support.
 The following dependencies have been identified:
 
 * Ubuntu 22.04 LTS 64-bit platform
-* TBD - put packages here (sudo apt install xxx)
+* The following packages were installed:
+````
+sudo apt-get install git build-essential libwayland-dev glmark2-wayland mesa-utils libgles2-mesa-dev
+sudo apt-get install g++ mesa-common-dev libglu1-mesa-dev freeglut3-dev autoconf autogen doxygen cmake
+sudo apt-get install libboost-dev libboost-all-dev
+````
 
 ## Details
 
