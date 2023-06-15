@@ -46,7 +46,7 @@ Use cmake to generate the Unix Makefiles with the following command:
 ````
 cmake -Hcoin -Bcoin_egl_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DCOIN_BUILD_EGL=ON
 ````
-This will create a coin_egl_build directory containing the build Makefile hierarchy.
+This will create a **coin_egl_build** directory containing the build Makefile hierarchy.
 
 :information_source: Note: To make a Debug version of the build, use **-DCMAKE_BUILD_TYPE=Debug**
 
