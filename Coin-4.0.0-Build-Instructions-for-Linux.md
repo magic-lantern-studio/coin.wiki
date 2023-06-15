@@ -51,6 +51,8 @@ cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local 
 
 This will create a **coin_build** directory containing the build Makefile hierarchy.
 
+:information_source: Note: To make a Debug version of the build, use **-DCMAKE_BUILD_TYPE=Debug**
+
 # Build Coin
 
 Build the Coin library, **libCoin.so**:
