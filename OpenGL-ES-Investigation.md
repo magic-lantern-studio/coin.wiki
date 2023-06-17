@@ -99,4 +99,4 @@ Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-la
 
 where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 libraries were installed (e.g. /home/msm/bin/Qt/5.15.2/gcc_64/lib).
 
-:information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to egl_init() being called. This is also an problem with AGL support.
+:information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to eglglue_init() being called. This is also a problem with AGL support.
