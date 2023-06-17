@@ -9,7 +9,7 @@ This page captures information on how to directly support OpenGL ES and EGL in C
     * [Run CMake](#run-cmake)
     * [Build Coin for EGL](#build-coin-for-egl)
     * [Install Coin for EGL](#install-coin-for-egl)
-* [Test EGL](#test-egl)
+* [Test EGL Build](#test-egl-build)
   * [Build SoQt Widget Toolkit](#build-soqt-widget-toolkit)
   * [Build HelloCone Example](#build-hellocone-example)
 
