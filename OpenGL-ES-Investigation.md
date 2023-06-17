@@ -58,3 +58,7 @@ Compile the source using the cmake generated environment:
 cd coin_egl_build
 make
 ````
+
+## Test for EGL
+
+To test the EGL build, use the SoQt Widget Toolkit and mle-soqt-examples from Wizzerworks.
