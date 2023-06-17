@@ -72,7 +72,11 @@ sudo make install
 
 To test the EGL build, use the [SoQt GUI Widget Toolkit](https://github.com/magic-lantern-studio/soqt/wiki) and [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples) from Wizzerworks.
 
-Use the **master** branch in the [SoQt GUI Widget Toolkit](https://github.com/magic-lantern-studio/soqt/wiki), building and linking against the Coin EGL build.
+### Build SoQt Widget Toolkit
+
+Use the **master** branch in the [SoQt GUI Widget Toolkit](https://github.com/magic-lantern-studio/soqt/wiki), building and linking against the Coin EGL build. No additional configuration is required.
+
+### Build HelloCone Example
 
 Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples), building against the Coin EGL build and the SoQt libraries. To execute the _HelloCone_ application without errors, set the following runtime environment variables:
 
@@ -82,4 +86,4 @@ Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-la
 
 where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 libraries were installed (e.g. /home/msm/bin/Qt/5.15.2/gcc_64/lib).
 
-:information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to egl_init() being called.
+:information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to egl_init() being called. This is also an problem with AGL support.
