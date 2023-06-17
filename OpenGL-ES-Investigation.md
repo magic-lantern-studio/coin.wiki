@@ -1,5 +1,18 @@
 This page captures information on how to directly support OpenGL ES and EGL in Coin3D. This is a Work-In-Progress; it is derived from the work begun by [epuzanov](https://github.com/epuzanov/coin/tree/glue_egl). The POC is targeting the Ubuntu 22.04 LTS 64-bit platform.
 
+## Table of Contents
+* [Resources](#resources)
+* [EGL Branch](#egl-branch)
+  * [Dependencies](#dependencies)
+  * [Details](#details)
+    * [Download the Source](#download-the-source)
+    * [Run CMake](#run-cmake)
+    * [Build Coin for EGL](#build-coin-for-egl)
+    * [Install Coin for EGL](#install-coin-for-egl)
+* [Test EGL](#test-egl)
+  * [Build SoQt Widget Toolkit](#build-soqt-widget-toolkit)
+  * [Build HelloCone Example](#build-hellocone-example)
+
 # Resources
 
 * [Initial Investigation](https://github.com/epuzanov/coin/tree/glue_egl)
@@ -72,11 +85,11 @@ sudo make install
 
 To test the EGL build, use the [SoQt GUI Widget Toolkit](https://github.com/magic-lantern-studio/soqt/wiki) and [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples) from Wizzerworks.
 
-### Build SoQt Widget Toolkit
+## Build SoQt Widget Toolkit
 
 Use the **master** branch in the [SoQt GUI Widget Toolkit](https://github.com/magic-lantern-studio/soqt/wiki), building and linking against the Coin EGL build. No additional configuration is required.
 
-### Build HelloCone Example
+## Build HelloCone Example
 
 Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples), building against the Coin EGL build and the SoQt libraries. To execute the _HelloCone_ application without errors, set the following runtime environment variables:
 
