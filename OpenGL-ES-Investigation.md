@@ -14,8 +14,11 @@ This page captures information on how to directly support OpenGL ES and EGL in C
   * [Build Quarter Widget Toolkit](#build-quarter-widget-toolkit)
   * [Build HelloCone Example](#build-hellocone-example)
     * [SoQt GUI](#soqt-gui)
-      * [Using XCB](#using-xcb)
-      * [Using Wayland](#using-wayland)
+      * [Using XCB](#using-xcb-with-soqt)
+      * [Using Wayland](#using-wayland-with-soqt)
+    * [Quarter GUI](#quarter-gui)
+      * [Using XCB](#using-xcb-with-quarter)
+      * [Using Wayland](#using-wayland-with-quarter)
 
 # Resources
 
@@ -103,7 +106,7 @@ Use the **master** branch in from [Quarter GUI Widget Toolkit](https://github.co
 
 EGL support for the SoQt GUI only works with the XCB platform.
 
-#### Using XCB
+#### Using XCB with SoQt
 
 Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples), building against the Coin EGL build and the SoQt libraries. To execute the _HelloCone_ application without errors, set the following runtime environment variables:
 
@@ -115,7 +118,7 @@ where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 librarie
 
 :information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to eglglue_init() being called. This is also a problem with AGL support.
 
-#### Using Wayland
+#### Using Wayland with SoQt
 
 :warning: Setting _**QT_QPA_PLATFORM=wayland**_ does not work for a Wayland platform when using SoQt.
 
@@ -123,7 +126,7 @@ where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 librarie
 
 EGL support for the Quarter GUI works with the XCB platform. Wayland support is a work-in-progress. 
 
-#### Using XCB
+#### Using XCB with Quarter
 
 Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples), building against the Coin EGL build and the SoQt libraries. To execute the _HelloCone_ application without errors, set the following runtime environment variables:
 
@@ -135,7 +138,7 @@ where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 librarie
 
 :information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to eglglue_init() being called. This is also a problem with AGL support.
 
-#### Using Wayland
+#### Using Wayland with Quarter
 
 Setting _**QT_QPA_PLATFORM=wayland**_ is partially working, but not for prime-time usage.
 
