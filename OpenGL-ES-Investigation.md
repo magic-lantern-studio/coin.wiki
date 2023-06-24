@@ -107,7 +107,7 @@ where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 librarie
 
 #### Using Wayland
 
-:warning: Setting QT_QPA_PLATFORM=wayland does not work for a Wayland platform when using SoQt.
+:warning: Setting _**QT_QPA_PLATFORM=wayland**_ does not work for a Wayland platform when using SoQt.
 
 ### Quarter GUI
 
@@ -127,4 +127,4 @@ where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 librarie
 
 Setting _**QT_QPA_PLATFORM=wayland**_ is partially working, but not for prime-time usage.
 
-:information_source: Quarter will first be ported to the QGLWidget widget
+:information_source: Quarter will first be ported to use the QOpenGLWidget widget before debugging any issues with Wayland.
