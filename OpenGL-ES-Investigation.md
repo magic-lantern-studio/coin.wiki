@@ -93,9 +93,9 @@ Use the **master** branch in the [SoQt GUI Widget Toolkit](https://github.com/ma
 
 Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples), building against the Coin EGL build and the SoQt libraries. To execute the _HelloCone_ application without errors, set the following runtime environment variables:
 
-***COIN_GL_NO_CURRENT_CONTEXT_CHECK=1**
-***QT_QPA_PLATFORM=xcb**
-***LD_LIBRARY_PATH==<your_path_to_QT5.15.2_lib>:/usr/local/lib.**
+* COIN_GL_NO_CURRENT_CONTEXT_CHECK=1
+* QT_QPA_PLATFORM=xcb
+* LD_LIBRARY_PATH==<your_path_to_QT5.15.2_lib>:/usr/local/lib.
 
 where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 libraries were installed (e.g. /home/msm/bin/Qt/5.15.2/gcc_64/lib).
 
