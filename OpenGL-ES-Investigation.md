@@ -11,7 +11,11 @@ This page captures information on how to directly support OpenGL ES and EGL in C
     * [Install Coin for EGL](#install-coin-for-egl)
 * [Test EGL Build](#test-egl-build)
   * [Build SoQt Widget Toolkit](#build-soqt-widget-toolkit)
+  * [Build Quarter Widget Toolkit](#build-quarter-widget-toolkit)
   * [Build HelloCone Example](#build-hellocone-example)
+    * [SoQt GUI](#soqt-gui)
+      * [Using XCB](#using-xcb)
+      * [Using Wayland](#using-wayland)
 
 # Resources
 
@@ -87,11 +91,17 @@ To test the EGL build, use the [SoQt GUI Widget Toolkit](https://github.com/magi
 
 ## Build SoQt Widget Toolkit
 
-Use the **master** branch in the [SoQt GUI Widget Toolkit](https://github.com/magic-lantern-studio/soqt/wiki), building and linking against the Coin EGL build. No additional configuration is required.
+Use the **master** branch in from [SoQt GUI Widget Toolkit](https://github.com/magic-lantern-studio/soqt/wiki), building and linking against the Coin EGL build. No additional configuration is required.
+
+## Build Quarter Widget Toolkit
+
+Use the **master** branch in from [Quarter GUI Widget Toolkit](https://github.com/magic-lantern-studio/quarter/wiki), building and linking against the Coin EGL build. No additional configuration is required.
 
 ## Build HelloCone Example
 
 ### SoQt GUI
+
+EGL support for the SoQt GUI only works with the XCB platform.
 
 #### Using XCB
 
@@ -110,6 +120,8 @@ where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 librarie
 :warning: Setting _**QT_QPA_PLATFORM=wayland**_ does not work for a Wayland platform when using SoQt.
 
 ### Quarter GUI
+
+EGL support for the Quarter GUI works with the XCB platform. Wayland support is a work-in-progress. 
 
 #### Using XCB
 
