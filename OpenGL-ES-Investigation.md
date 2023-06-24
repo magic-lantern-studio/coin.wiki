@@ -91,6 +91,10 @@ Use the **master** branch in the [SoQt GUI Widget Toolkit](https://github.com/ma
 
 ## Build HelloCone Example
 
+### SoQt GUI
+
+#### Using XCB
+
 Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples), building against the Coin EGL build and the SoQt libraries. To execute the _HelloCone_ application without errors, set the following runtime environment variables:
 
 * COIN_GL_NO_CURRENT_CONTEXT_CHECK=1
@@ -100,3 +104,27 @@ Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-la
 where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 libraries were installed (e.g. /home/msm/bin/Qt/5.15.2/gcc_64/lib).
 
 :information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to eglglue_init() being called. This is also a problem with AGL support.
+
+#### Using Wayland
+
+:warning: Setting QT_QPA_PLATFORM=wayland does not work for a Wayland platform when using SoQt.
+
+### Quarter GUI
+
+#### Using XCB
+
+Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples), building against the Coin EGL build and the SoQt libraries. To execute the _HelloCone_ application without errors, set the following runtime environment variables:
+
+* COIN_GL_NO_CURRENT_CONTEXT_CHECK=1
+* QT_QPA_PLATFORM=xcb
+* LD_LIBRARY_PATH==<your_path_to_QT5.15.2_lib>:/usr/local/lib.
+
+where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 libraries were installed (e.g. /home/msm/bin/Qt/5.15.2/gcc_64/lib).
+
+:information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to eglglue_init() being called. This is also a problem with AGL support.
+
+#### Using Wayland
+
+Setting QT_QPA_PLATFORM=wayland is partially working, but not for prime-time usage.
+
+:information_source: Quarter will first be ported to the QOpenGLWindow widget
