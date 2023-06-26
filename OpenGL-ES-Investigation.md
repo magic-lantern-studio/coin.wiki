@@ -68,7 +68,7 @@ cmake -Hcoin -Bcoin_egl_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/lo
 ````
 This will create a **coin_egl_build** directory containing the build Makefile hierarchy.
 
-:information_source: Note: To make a Debug version of the build, use **-DCMAKE_BUILD_TYPE=Debug**
+> :information_source: Note: To make a Debug version of the build, use **-DCMAKE_BUILD_TYPE=Debug**
 
 ### Build Coin for EGL
 
@@ -116,7 +116,7 @@ Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-la
 
 where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 libraries were installed (e.g. /home/msm/bin/Qt/5.15.2/gcc_64/lib).
 
-:information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to eglglue_init() being called. This is also a problem with AGL support.
+> :information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to eglglue_init() being called. This is also a problem with AGL support.
 
 #### Using Wayland with SoQt
 
@@ -136,10 +136,11 @@ Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-la
 
 where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 libraries were installed (e.g. /home/msm/bin/Qt/5.15.2/gcc_64/lib).
 
-:information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to eglglue_init() being called. This is also a problem with AGL support.
+> :information_source: Note: COIN_GL_NO_CURRENT_CONTEXT_CHECK is used to workaround an issue where the EGL context is not initialized, prior to eglglue_init() being called. This is also a problem with AGL support.
 
 #### Using Wayland with Quarter
 
 Setting _**QT_QPA_PLATFORM=wayland**_ is partially working, but not for prime-time usage.
 
-:information_source: Quarter will first be ported to use the QOpenGLWidget widget before debugging any issues with Wayland.
+> :information_source: Quarter will first be ported to Qt v5.15.x to use the QOpenGLWidget widget before debugging any issues with Wayland.
+> Currently Quarter is using OpenGLWidget for Qt6.x, but is not available on the v5.15.x platform.
