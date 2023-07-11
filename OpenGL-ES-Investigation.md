@@ -94,11 +94,11 @@ To test the EGL build, use the [SoQt GUI Widget Toolkit](https://github.com/magi
 
 ## Build SoQt Widget Toolkit
 
-Use the **master** branch in from [SoQt GUI Widget Toolkit](https://github.com/magic-lantern-studio/soqt/wiki), building and linking against the Coin EGL build. No additional configuration is required.
+Use the **master** branch in [SoQt GUI Widget Toolkit](https://github.com/magic-lantern-studio/soqt/wiki), building and linking against the Coin EGL build. No additional configuration is required.
 
 ## Build Quarter Widget Toolkit
 
-Use the **master** branch in from [Quarter GUI Widget Toolkit](https://github.com/magic-lantern-studio/quarter/wiki), building and linking against the Coin EGL build. No additional configuration is required.
+Use the **master** branch in [Quarter GUI Widget Toolkit](https://github.com/magic-lantern-studio/quarter/wiki), building and linking against the Coin EGL build. No additional configuration is required.
 
 ## Build HelloCone Example
 
@@ -128,7 +128,7 @@ EGL support for the Quarter GUI works with the XCB platform. Wayland support is 
 
 #### Using XCB with Quarter
 
-Use the **master** branch in the [mle-soqt-examples](https://github.com/magic-lantern-studio/mle-soqt-examples), building against the Coin EGL build and the SoQt libraries. To execute the _HelloCone_ application without errors, set the following runtime environment variables:
+Use the **master** branch in the [mle-quarter-examples](https://github.com/magic-lantern-studio/mle-quarter-examples), building against the Coin EGL build and the Quarter libraries. To execute the _HelloCone_ application without errors, set the following runtime environment variables:
 
 * COIN_GL_NO_CURRENT_CONTEXT_CHECK=1
 * QT_QPA_PLATFORM=xcb
@@ -142,5 +142,6 @@ where "<your_path_to_QT5.15.2_lib>" is the path to where the Qt v5.15.2 librarie
 
 Setting _**QT_QPA_PLATFORM=wayland**_ is partially working, but not for prime-time usage.
 
-> :information_source: Quarter will first be ported to Qt v5.15.x to use the QOpenGLWidget widget before debugging any issues with Wayland.
-> Currently Quarter is using OpenGLWidget for Qt6.x, but is not available on the v5.15.x platform.
+> :information_source: Quarter on Qt v5.15.x has been ported to use the _QOpenGLWidget_ widget in order to support Wayland.
+> Use the **qopenglwidget-port** branch in [Quarter GUI Widget Toolkit](https://github.com/magic-lantern-studio/quarter/wiki), building and linking against the Coin EGL build.
+> Currently Quarter is using _OpenGLWidget_ as the default for Qt6.x.
