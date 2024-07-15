@@ -46,6 +46,10 @@ cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local 
 
 This will create a **coin_build** directory containing the build Makefile hierarchy.
 
+> [!Note]
+> If you are using a Boost version > 1.82 you may need to specify the C++ Standard version on the CMake command line,
+> e.g. -DCMAKE_CXX_STANDARD=11.
+
 # Build Coin
 
 Build the Coin library, **libCoin.so**:
