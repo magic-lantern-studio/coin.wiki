@@ -54,7 +54,7 @@ The source tree will be cloned into the _coin_ directory. Also, the branch will 
 Use _cmake_ to generate a build environment with Visual Studio solutions and projects.
 
 ````
-cmake -Hcoin -Bcoin_build -G "Visual Studio 15 2017" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF
+cmake -Hcoin -Bcoin_build -G "Visual Studio 15 2017" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF -DMAGIC_LANTERN=ON
 ````
 
 This will create a _**coin_build**_ directory containing the build Makefile hierarchy.
@@ -67,7 +67,8 @@ Build the Coin library, **Coin4.dll**:
 cmake --build coin_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
 ````
 
-> ℹ️ **Note**: Use "_--config Debug_" to build the debug version of the library.
+>[!Note]
+> Use "_--config Debug_" to build the debug version of the library.
 
 # Install Coin
 
@@ -77,7 +78,8 @@ To install the library, header files and documentation, do the following:
 cmake --build coin_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount
 ````
 
-> ℹ️ **Note**: Use "_--config Debug_" to installthe debug version of the library.
+>[!Note]
+> Use "_--config Debug_" to install the debug version of the library.
 
 The library will be installed in _C:\Coin3D\bin\Coin4.dll_. The header files will be installed in the _C:\Coin3D\include_ directory. HTML pages are populated in the _???_ directory. The manual pages are installed into _???_.
 
