@@ -31,3 +31,7 @@ Documentation can be found at www.coin3d.org as well as this project wiki.
 ### Coin Reference
 
 A good place to find documentation on the library API is [here](https://www.openinventor.com/reference-manuals/NewRefMan1030/RefManCpp/main.html)
+
+>[!Note]
+> Coin does not support all of the APIs called out in this reference. The best way to know which APIs are supported is
+> to build the documentation from the source.
