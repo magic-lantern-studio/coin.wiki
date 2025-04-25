@@ -26,4 +26,8 @@ To build Coin, please use the following instructions:
 
 ## Documentation
 
-Documentation can be found at www.coin3d.org as well as this project wiki. 
+Documentation can be found at www.coin3d.org as well as this project wiki.
+
+### Coin Reference
+
+A good place to find documentation on the library API is [here](https://www.openinventor.com/reference-manuals/NewRefMan1030/RefManCpp/main.html)
