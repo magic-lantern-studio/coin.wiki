@@ -1,4 +1,4 @@
-This page describes how to build Coin v4.0.0 for the Windows 10 platform. These instructions use the new CMake build environment (autoconf support has been deprecated). Original instructions may be found on the [BuildWithCMake](https://github.com/coin3d/coin/wiki/BuildWithCMake) wiki page in the coin project.
+This page describes how to build Coin v4.0.0 for the Windows 10/11 platform. These instructions use the new CMake build environment (autoconf support has been deprecated). Original instructions may be found on the [BuildWithCMake](https://github.com/coin3d/coin/wiki/BuildWithCMake) wiki page in the coin project.
 
 ## Table of Contents
 * [Build Dependencies](#build-dependencies)
