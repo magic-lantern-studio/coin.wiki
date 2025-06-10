@@ -17,7 +17,7 @@ Install the required tools and development libraries:
 
 * Git
 * Microsoft Visual Studio 2022
-* CMake v3.31.7
+* CMake v3.29.9
 * Boost Libraries v1.66.0
 * Doxygen v1.14.0
 
