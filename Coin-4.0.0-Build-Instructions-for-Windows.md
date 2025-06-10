@@ -17,15 +17,18 @@ Install the required tools and development libraries:
 
 * Git
 * Microsoft Visual Studio 2017
-* CMake v3.22.2
+* CMake v3.31.7
 * Boost Libraries v1.66.0
 * Doxygen v1.9.3
 
 ## Install CMake
 
-Download the CMake installation package, _**cmake-3.22.2-windows-x86_64.msi**_, from [cmake.org](https://cmake.org/download/).
+Download the CMake installation package, _**cmake-3.31.7-windows-x86_64.msi**_, from [cmake.org](https://cmake.org/download/).
 
 Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\Program Files\CMake**_.
+
+>[!Note]
+> Coin does not support CMake v4.x yet.
 
 ## Install Boost Libraries
 
