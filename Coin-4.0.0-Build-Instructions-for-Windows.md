@@ -59,15 +59,17 @@ The source tree will be cloned into the _coin_ directory. Also, the branch will 
 
 Use _cmake_ to generate a build environment with Visual Studio solutions and projects.
 
+The following should be run in a Microsoft **cmd.exe** terminal:
+
 ````
-cmake -Hcoin -Bcoin_build -G "Visual Studio 15 2017" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF -DMAGIC_LANTERN=ON
+cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF -DMAGIC_LANTERN=ON
 ````
 
 This will create a _**coin_build**_ directory containing the build Makefile hierarchy.
 
 # Build Coin
 
-Build the Coin library, **Coin4.dll**:
+Build the Coin library, **Coin4.dll**. In the Microsoft **cmd.exe** terminal, run:
 
 ````
 cmake --build coin_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
