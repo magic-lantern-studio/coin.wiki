@@ -23,12 +23,13 @@ Install the required tools and development libraries:
 
 ## Install CMake
 
-Download the CMake installation package, _**cmake-3.31.7-windows-x86_64.msi**_, from [cmake.org](https://cmake.org/download/).
+Download the CMake installation package, _**cmake-3.29.9-windows-x86_64.msi**_, from [Github Kitware Releases](https://github.com/Kitware/CMake/releases/tag/v3.29.9).
 
 Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\Program Files\CMake**_.
 
 >[!Note]
-> Coin does not support CMake v4.x yet.
+> Coin does not support CMake v4.x yet. Also CMake releases later than 3.29.x no longer support the FindBoost module.
+> So Windows Coin builds now require CMake version 3.29.9.
 
 ## Install Boost Libraries
 
