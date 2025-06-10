@@ -19,7 +19,7 @@ Install the required tools and development libraries:
 * Microsoft Visual Studio 2017
 * CMake v3.31.7
 * Boost Libraries v1.66.0
-* Doxygen v1.9.3
+* Doxygen v1.14.0
 
 ## Install CMake
 
@@ -38,7 +38,7 @@ Execute the package and follow the instructions in the installer. Use the defaul
 
 ## Install Doxygen
 
-Download the Doxygen installation package, _**doxygen-1.9.3-setup.exe**_, from https://www.doxygen.nl/download.html.
+Download the Doxygen installation package, _**doxygen-1.14.0-setup.exe**_, from https://www.doxygen.nl/download.html.
 
 Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\Program Files\doxygen**_.
 
