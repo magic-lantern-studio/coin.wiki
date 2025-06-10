@@ -16,7 +16,7 @@ This page describes how to build Coin v4.0.0 for the Windows 10/11 platform. The
 Install the required tools and development libraries:
 
 * Git
-* Microsoft Visual Studio 2017
+* Microsoft Visual Studio 2022
 * CMake v3.31.7
 * Boost Libraries v1.66.0
 * Doxygen v1.14.0
@@ -74,9 +74,22 @@ Build the Coin library, **Coin4.dll**. In the Microsoft **cmd.exe** terminal, ru
 ````
 cmake --build coin_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
 ````
+The **Coin4.dll** artifact will be in _coin_build/bin_ and the accompanying library definition, **Coin4.lib**, will be in _coin_build/lib_.
 
 >[!Note]
 > Use "_--config Debug_" to build the debug version of the library.
+
+## Troubleshooting
+
+If you see the messages
+
+> Info: Boost.Config is older than your compiler version - probably nothing bad will happen - but you may wish to look
+> for an update Boost version.  Define BOOST_CONFIG_SUPPRESS_OUTDATED_MESSAGE to suppress this message.
+
+you may ignore them.
+
+This is not a bug - that's the way it's supposed to work.  It's a gentle, noisy warning that the Boost release you're using
+hasn't been tested with that msvc release (Visual Studio 2022).
 
 # Install Coin
 
