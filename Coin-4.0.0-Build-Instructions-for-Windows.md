@@ -47,7 +47,7 @@ Execute the package and follow the instructions in the installer. Use the defaul
 
 ### Support for dot graphics
 
-To support doxygen image generation, you will need **dot**. dot is provided in the _Graphvix _package and can be downloaded from https://graphviz.org/download/.
+To support doxygen image generation, you will need **dot**. dot is provided in the _Graphvix_ package and can be downloaded from https://graphviz.org/download/.
 
 # Download the Source
 
