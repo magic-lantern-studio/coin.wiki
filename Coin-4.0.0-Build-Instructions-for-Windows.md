@@ -106,7 +106,7 @@ cmake --build coin_build --target INSTALL --config Release -- /nologo /verbosity
 >[!Note]
 > Use "_--config Debug_" to install the debug version of the library.
 
-The library will be installed in _C:\Coin3D\bin\Coin4.dll_. The header files will be installed in the _C:\Coin3D\include_ directory. HTML pages are populated in the _???_ directory. The manual pages are installed into _???_.
+The library will be installed in _C:\Coin3D\bin\Coin4.dll_. The header files will be installed in the _C:\Coin3D\include_ directory. HTML pages are populated in the _C:\Coin3D\share\doc\Coin/html_ directory.
 
 # Build CMake Package
 
