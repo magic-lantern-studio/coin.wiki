@@ -110,6 +110,12 @@ The library will be installed in _C:\Coin3D\bin\Coin4.dll_. The header files wil
 
 # Build CMake Package
 
+## Install NSIS
+
+If you intend to generate an installation package of the Coin library on Windows, [NSIS](https://nsis.sourceforge.io/Download) is required.
+
+## Create Package
+
 To create a package description for CMake, do the following:
 
 ````
