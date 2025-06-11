@@ -45,6 +45,10 @@ Download the Doxygen installation package, _**doxygen-1.14.0-setup.exe**_, from 
 
 Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\Program Files\doxygen**_.
 
+### Support for dot graphics
+
+To support doxygen image generation, you will need **dot**. dot is provided in the _Graphvix _package and can be downloaded from https://graphviz.org/download/.
+
 # Download the Source
 
 The Coin 4.0.0 source code resides on Github (https://github.com/magic-lantern-studio/coin). It is in a Git repository and the following command can be used to retrieve the source:
