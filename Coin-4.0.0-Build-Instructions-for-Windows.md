@@ -37,7 +37,7 @@ Download the Boost installation package, _**boost_1_66_0-msvc-14.1-64.exe**_, fr
 
 Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\local**_. The libraries and header files should then be installed in the _**C:\local\boost_1_66_0**_ directory.
 
-Documentation for Boost can be found at **C:\local\boost_1_66_0\index.html**.
+Documentation for Boost can be found at **C:\local\boost_1_66_0\index.html**, the local directory where Boost was installed.
 
 ## Install Doxygen
 
