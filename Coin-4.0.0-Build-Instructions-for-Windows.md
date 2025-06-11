@@ -65,7 +65,7 @@ The following should be run in a Microsoft **cmd.exe** terminal:
 cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF -DMAGIC_LANTERN=ON
 ````
 
-This will create a _**coin_build**_ directory containing the build Makefile hierarchy.
+This will create a _**coin_build**_ directory containing the build Visual Studio hierarchy. A Visual Studio Solution, **Coin.sln**, will be created as well as the **.vxproj** project files.
 
 # Build Coin
 
