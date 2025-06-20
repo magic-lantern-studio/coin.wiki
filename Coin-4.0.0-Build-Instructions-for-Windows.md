@@ -71,9 +71,6 @@ cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREF
 
 This will create a _**coin_build**_ directory containing the build Visual Studio hierarchy. A Visual Studio Solution, **Coin.sln**, will be created as well as the **.vxproj** project files.
 
->[!Note]
-> To make a Debug version of the build, use **-DCMAKE_BUILD_TYPE=Debug**
-
 # Build Coin
 
 Build the Coin library, **Coin4.dll**. In the Microsoft **cmd.exe** terminal, run:
