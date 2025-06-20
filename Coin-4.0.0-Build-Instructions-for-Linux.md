@@ -7,6 +7,7 @@ This page describes how to build Coin v4.0.0 for the Ubuntu 18.04 LTS platform. 
 * [Run CMake](#run-cmake)
 * [Build Coin](#build-coin)
 * [Install Coin](#install-coin)
+* [Build CMake Package](#build-cmake-package)
 
 # Build Dependencies
 
@@ -80,7 +81,8 @@ CPack is a tool within CMake that generates installers and packages for software
 cpack.d is not created by default. To create a build environment with cpack.d, add -DCOIN_USE_CPACK=ON to the CMake generation command above. For example:
 
 `````
-cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DCOIN_USE_CPACK=ON 
+cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DCOIN_USE_CPACK=ON
+`````
 
 ## Create Package
 
@@ -88,5 +90,5 @@ To create a package description for CMake, do the following:
 
 `````
 cd coin_build/cpack.d
-cpack --config windows.cmake
+cpack --config linux.cmake
 `````
