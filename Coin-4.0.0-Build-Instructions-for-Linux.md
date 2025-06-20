@@ -51,7 +51,8 @@ cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local 
 
 This will create a **coin_build** directory containing the build Makefile hierarchy.
 
-:information_source: Note: To make a Debug version of the build, use **-DCMAKE_BUILD_TYPE=Debug**
+>[!Note]
+> To make a Debug version of the build, use **-DCMAKE_BUILD_TYPE=Debug**
 
 # Build Coin
 
@@ -71,3 +72,21 @@ make install
 ````
 
 The library will be installed in _/usr/local/lib/libCoin.so_. The header files will be installed in the _/usr/local/include_ directory. HTML pages are populated in the _/usr/local/share/doc/coin/html_ directory. The manual pages are installed into _/usr/local/man_.
+
+# Build CMake Package
+
+CPack is a tool within CMake that generates installers and packages for software projects.
+
+cpack.d is not created by default. To create a build environment with cpack.d, add -DCOIN_USE_CPACK=ON to the CMake generation command above. For example:
+
+`````
+cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DCOIN_USE_CPACK=ON 
+
+## Create Package
+
+To create a package description for CMake, do the following:
+
+`````
+cd coin_build/cpack.d
+cpack --config windows.cmake
+`````
