@@ -78,7 +78,7 @@ The library will be installed in _/usr/local/lib/libCoin.so_. The header files w
 
 CPack is a tool within CMake that generates installers and packages for software projects.
 
-cpack.d is not created by default. To create a build environment with cpack.d, add -DCOIN_USE_CPACK=ON to the CMake generation command above. For example:
+cpack.d is not created by default. To create a build environment with cpack.d, add **-DCOIN_USE_CPACK=ON** to the CMake generation command above. For example:
 
 `````
 cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DCOIN_USE_CPACK=ON
