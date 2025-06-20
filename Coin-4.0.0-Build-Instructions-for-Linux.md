@@ -90,5 +90,9 @@ To create a package description for CMake, do the following:
 
 `````
 cd coin_build/cpack.d
-cpack --config linux.cmake
+cpack --config debian.cmake
+cpack --config fedora.cmake
 `````
+
+>[!Note]
+> Debian is the preferred Linux distribution for Magic Lantern since all the example host platforms are based on Ubuntu 22.04 LTS.
