@@ -1,4 +1,4 @@
-# Welcome to the coin wiki!
+Welcome to the coin wiki!
 
 _coin_ is a high-level, retained-mode toolkit for effective 3D graphics development. It is API compatible with Open Inventor 2.1. This version of coin is derived from Coin v4.0.0 with modifications made to support the Wizzer Works Magic Lantern projects.
 
@@ -26,9 +26,9 @@ To build Coin, please use the following instructions:
 
 ## Documentation
 
-Documentation can be found at www.coin3d.org as well as this project wiki.
+Documentation can be found at [www.coin3d.org](https://www.coin3d.org/coin/) as well as this project wiki.
 
-### Coin Reference
+## Coin Reference
 
 A good place to find documentation on the library API is [here](https://www.openinventor.com/reference-manuals/NewRefMan1030/RefManCpp/main.html)
 
