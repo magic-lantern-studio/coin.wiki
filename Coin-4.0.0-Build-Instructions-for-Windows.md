@@ -44,7 +44,7 @@ NURBS rendering in Coin relies heavily on GLU 1.3. As Windows does not provide a
 To build Coin with superglu you need to add the prefix path of its installation directory **-DCMAKE_PREFIX_PATH=C:\Coin3D** and **-DUSE_SUPERGLU=ON** to the CMake command line, e.g.
 
 `````
-cmake -Hcoin -Bcoin_build -G "Visual Studio 14 2015" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DCMAKE_PREFIX_PATH=C:\Coin3D -DBOOST_ROOT=C:\Data\Boost-1.56.0 -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON
+cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DCMAKE_PREFIX_PATH=C:\Coin3D -DBOOST_ROOT=C:\Data\Boost-1.56.0 -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON
 `````
 
 ## Visual Studio Build Dependencies
