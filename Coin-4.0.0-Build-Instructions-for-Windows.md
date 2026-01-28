@@ -5,6 +5,7 @@ This page describes how to build Coin v4.0.0 for the Windows 11 platform. These 
 
 ## Table of Contents
 * [Build Dependencies](#build-dependencies)
+  * [SupreGLU Dependency](#superglu-dependency)
   * [Visual Studio Build Dependencies](#visual-studio-build-dependencies)
     * [Install CMake](#install-cmake)
     * [Install Boost Libraries](#install-boost-libraries)
@@ -29,6 +30,22 @@ Install the required tools and development libraries:
 * Boost Libraries v1.66.0
 * Doxygen v1.14.0
 
+## SuperGLU Dependency
+
+NURBS rendering in Coin relies heavily on GLU 1.3. As Windows does not provide a proper GLU 1.3 implementation in its glu32.lib, you need to build and install superglu before building Coin. Otherwise, you will see tessellation artifacts.
+
+`````
+(1) git clone --recurse-submodules https://github.com/coin3d/superglu superglu
+(2) cmake -Hsuperglu -Bsuperglu_build -G "Visual Studio 14 2015" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D
+(3) cmake --build superglu_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
+(4) cmake --build superglu_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount
+`````
+
+To build Coin with superglu you need to add the prefix path of its installation directory **-DCMAKE_PREFIX_PATH=C:\Coin3D** and **-DUSE_SUPERGLU=ON** to the CMake command line, e.g.
+
+`````
+cmake -Hcoin -Bcoin_build -G "Visual Studio 14 2015" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DCMAKE_PREFIX_PATH=C:\Coin3D -DBOOST_ROOT=C:\Data\Boost-1.56.0 -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON
+`````
 
 ## Visual Studio Build Dependencies
 
