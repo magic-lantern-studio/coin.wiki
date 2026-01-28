@@ -70,7 +70,8 @@ Using this executable, install the toolchain in _C:/msys64_.
 
 ### Install Dependent Tools and Libraries
 
-Use the MSYS2 _pacman_ tool to install the dependent tools and libraries.
+Use the MSYS2 _pacman_ tool to install the dependent tools and libraries. Use the "_pacman -S <package>_" command inside the MSYS2 terminal to
+install what you need for development.
 
 The following packages should be installed:
 
@@ -83,6 +84,7 @@ filesystem 2025.05.08-2
 git 2.52.0-2
 mingw-w64-ucrt-x86_64-boost 1.90.0-1
 mingw-w64-ucrt-x86_64-cmake 4.2.1-1
+mingw-w64-ucrt-x86_64-doxygen 1.15.0-2
 mingw-w64-ucrt-x86_64-emacs 30.2-7
 mingw-w64-ucrt-x86_64-make 4.4.1-4
 mingw-w64-x86_64-cmake 4.2.1-1
