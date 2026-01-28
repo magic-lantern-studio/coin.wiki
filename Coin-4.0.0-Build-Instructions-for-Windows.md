@@ -122,7 +122,7 @@ Use _cmake_ to generate a build environment with MYSYS2 Makefiles.
 The following should be run in a MSYS2 terminal:
 
 `````
-$ cmake -Hcoin -Bcoin_build -G "MSYS Makefiles" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF -DMAGIC_LANTERN=ON
+$ cmake -Hcoin -Bcoin_build -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=/c/Coin3D -DCOIN_BUILD_DOCUMENTATION=OFF -DMAGIC_LANTERN=ON
 `````
 
 This will create a _**coin_build**_ directory containing the build Makefile hierarchy.
