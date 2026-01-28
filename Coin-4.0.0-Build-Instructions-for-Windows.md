@@ -7,6 +7,8 @@ This page describes how to build Coin v4.0.0 for the Windows 10/11 platform. The
     * [Install Boost Libraries](#install-boost-libraries)
     * [Install Doxygen](#install-doxygen)
   * [MSYS2 Build Dependencies](#msys2-build-dependencies)
+    * [Install MSYS2 Toolchain](#install-msys2-toolchain)
+    *[Install Dependent Libraries](#install-dependent-libraries)
 * [Download the Source](#download-the-source)
 * [Run CMake](#run-cmake)
 * [Build Coin](#build-coin)
@@ -57,6 +59,38 @@ To support doxygen image generation, you will need **dot**. dot is provided in t
 
 ## MSYS2 Build Dependencies
 
+### Install MSYS2 Toolchain
+
+Retrieve the _msys2-x86_64-20251213.exe_ installer from the [MSYS2 Installer](https://www.msys2.org/docs/installer/) web site.
+
+Using this executable, install the toolchain in _C:/msys64_.
+
+### Install Dependent Libraries
+
+Use the MSYS2 _pacman_ tool to install the dependent tools and libraries.
+
+The following packages should be installed:
+
+`````
+$ pacman -Qe
+autotools 2022.01.16-2
+base 2022.06-1
+diffutils 3.12-1
+filesystem 2025.05.08-2
+git 2.52.0-2
+mingw-w64-ucrt-x86_64-boost 1.90.0-1
+mingw-w64-ucrt-x86_64-cmake 4.2.1-1
+mingw-w64-ucrt-x86_64-emacs 30.2-7
+mingw-w64-ucrt-x86_64-make 4.4.1-4
+mingw-w64-x86_64-cmake 4.2.1-1
+mingw-w64-x86_64-make 4.4.1-4
+msys2-runtime 3.6.5-1
+tree 2.2.1-1
+`````
+
+>[!Note]
+> Many other, dependent libraries will be installed in addition to the above listing. These additional libraries will be downloaded as needed.
+
 # Download the Source
 
 The Coin 4.0.0 source code resides on Github (https://github.com/magic-lantern-studio/coin). It is in a Git repository and the following command can be used to retrieve the source:
@@ -81,7 +115,7 @@ cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREF
 
 This will create a _**coin_build**_ directory containing the build Visual Studio hierarchy. A Visual Studio Solution, **Coin.sln**, will be created as well as the **.vxproj** project files.
 
-## MSYS Environment
+## MSYS2 Environment
 
 Use _cmake_ to generate a build environment with MYSYS2 Makefiles.
 
