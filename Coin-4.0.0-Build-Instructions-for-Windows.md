@@ -1,4 +1,7 @@
-This page describes how to build Coin v4.0.0 for the Windows 10/11 platform. These instructions use the new CMake build environment (autoconf support has been deprecated). Original instructions may be found on the [BuildWithCMake](https://github.com/coin3d/coin/wiki/BuildWithCMake) wiki page in the coin project.
+This page describes how to build Coin v4.0.0 for the Windows 11 platform. These instructions use the new CMake build environment (autoconf support has been deprecated). Original instructions may be found on the [BuildWithCMake](https://github.com/coin3d/coin/wiki/BuildWithCMake) wiki page in the coin project.
+
+>[!Note]
+> Windows 10 builds may still work, however that platform is no longer being tested with these instructions.
 
 ## Table of Contents
 * [Build Dependencies](#build-dependencies)
@@ -21,7 +24,7 @@ Install the required tools and development libraries:
 
 * Git
 * Microsoft Visual Studio 2022 - required when using "Visual Studio 17 2022" make files with cmake
-* MSYS - required when using "MSYS Makefiles" make files with cmake
+* MSYS2 - required when using "MSYS Makefiles" make files with cmake
 * CMake v3.29.9
 * Boost Libraries v1.66.0
 * Doxygen v1.14.0
@@ -90,6 +93,13 @@ tree 2.2.1-1
 
 >[!Note]
 > Many other, dependent libraries will be installed in addition to the above listing. These additional libraries will be downloaded as needed.
+
+#### Troubleshooting Packages
+
+See the following web sites for package management tips and hints:
+
+* https://www.msys2.org/docs/package-management-tips/
+* https://wiki.archlinux.org/title/Pacman/Tips_and_tricks
 
 # Download the Source
 
