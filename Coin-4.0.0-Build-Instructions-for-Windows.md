@@ -8,7 +8,7 @@ This page describes how to build Coin v4.0.0 for the Windows 10/11 platform. The
     * [Install Doxygen](#install-doxygen)
   * [MSYS2 Build Dependencies](#msys2-build-dependencies)
     * [Install MSYS2 Toolchain](#install-msys2-toolchain)
-    *[Install Dependent Libraries](#install-dependent-libraries)
+    * [Install Dependent Tools and Libraries](#install-dependent-tools-and-libraries)
 * [Download the Source](#download-the-source)
 * [Run CMake](#run-cmake)
 * [Build Coin](#build-coin)
@@ -65,7 +65,7 @@ Retrieve the _msys2-x86_64-20251213.exe_ installer from the [MSYS2 Installer](ht
 
 Using this executable, install the toolchain in _C:/msys64_.
 
-### Install Dependent Libraries
+### Install Dependent Tools and Libraries
 
 Use the MSYS2 _pacman_ tool to install the dependent tools and libraries.
 
