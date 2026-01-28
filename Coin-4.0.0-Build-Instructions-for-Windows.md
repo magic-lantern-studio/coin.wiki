@@ -6,7 +6,7 @@ This page describes how to build Coin v4.0.0 for the Windows 10/11 platform. The
     * [Install CMake](#install-cmake)
     * [Install Boost Libraries](#install-boost-libraries)
     * [Install Doxygen](#install-doxygen)
-  *[MSYS2 Build Dependencies](#msys2-build-dependencies)
+  * [MSYS2 Build Dependencies](#msys2-build-dependencies)
 * [Download the Source](#download-the-source)
 * [Run CMake](#run-cmake)
 * [Build Coin](#build-coin)
