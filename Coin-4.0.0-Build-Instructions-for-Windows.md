@@ -70,7 +70,7 @@ Using this executable, install the toolchain in _C:/msys64_.
 
 ### Install Dependent Tools and Libraries
 
-Use the MSYS2 _pacman_ tool to install the dependent tools and libraries. Use the "_pacman -S <package>_" command inside the MSYS2 terminal to
+Use the MSYS2 _pacman_ tool to install the dependent tools and libraries. Use the "_pacman -S \<package\>_" command inside the MSYS2 terminal to
 install what you need for development.
 
 The following packages should be installed:
