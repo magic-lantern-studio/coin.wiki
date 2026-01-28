@@ -2,9 +2,11 @@ This page describes how to build Coin v4.0.0 for the Windows 10/11 platform. The
 
 ## Table of Contents
 * [Build Dependencies](#build-dependencies)
-  * [Install CMake](#install-cmake)
-  * [Install Boost Libraries](#install-boost-libraries)
-  * [Install Doxygen](#install-doxygen)
+  * [Visual Studio Build Dependencies](#visual-studio-build-dependencies)
+    * [Install CMake](#install-cmake)
+    * [Install Boost Libraries](#install-boost-libraries)
+    * [Install Doxygen](#install-doxygen)
+  *[MSYS2 Build Dependencies](#msys2-build-dependencies)
 * [Download the Source](#download-the-source)
 * [Run CMake](#run-cmake)
 * [Build Coin](#build-coin)
@@ -16,12 +18,16 @@ This page describes how to build Coin v4.0.0 for the Windows 10/11 platform. The
 Install the required tools and development libraries:
 
 * Git
-* Microsoft Visual Studio 2022
+* Microsoft Visual Studio 2022 - required when using "Visual Studio 17 2022" make files with cmake
+* MSYS - required when using "MSYS Makefiles" make files with cmake
 * CMake v3.29.9
 * Boost Libraries v1.66.0
 * Doxygen v1.14.0
 
-## Install CMake
+
+## Visual Studio Build Dependencies
+
+### Install CMake
 
 Download the CMake installation package, _**cmake-3.29.9-windows-x86_64.msi**_, from [Github Kitware Releases](https://github.com/Kitware/CMake/releases/tag/v3.29.9).
 
@@ -31,7 +37,7 @@ Execute the package and follow the instructions in the installer. Use the defaul
 > Coin does not support CMake v4.x yet. Also CMake releases later than 3.29.x no longer support the FindBoost module.
 > So Windows Coin builds now require CMake version 3.29.9.
 
-## Install Boost Libraries
+### Install Boost Libraries
 
 Download the Boost installation package, _**boost_1_66_0-msvc-14.1-64.exe**_, from [SourceForge](https://sourceforge.net/projects/boost/files/boost-binaries/1.66.0/).
 
@@ -39,15 +45,17 @@ Execute the package and follow the instructions in the installer. Use the defaul
 
 Documentation for Boost can be found at **C:\local\boost_1_66_0\index.html**, the local directory where Boost was installed.
 
-## Install Doxygen
+### Install Doxygen
 
 Download the Doxygen installation package, _**doxygen-1.14.0-setup.exe**_, from https://www.doxygen.nl/download.html.
 
 Execute the package and follow the instructions in the installer. Use the default installation directory, _**C:\Program Files\doxygen**_.
 
-### Support for dot graphics
+#### Support for dot graphics
 
 To support doxygen image generation, you will need **dot**. dot is provided in the _Graphvix_ package and can be downloaded from https://graphviz.org/download/.
+
+## MSYS2 Build Dependencies
 
 # Download the Source
 
