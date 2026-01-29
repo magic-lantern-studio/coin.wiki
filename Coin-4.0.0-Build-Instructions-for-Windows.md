@@ -162,7 +162,7 @@ Use _cmake_ to generate a build environment with Visual Studio solutions and pro
 The following should be run in a Microsoft **cmd.exe** terminal:
 
 ````
-cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF -DMAGIC_LANTERN=ON
+cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DBOOST_ROOT=C:\local\boost_1_66_0 -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON -DMAGIC_LANTERN=ON
 ````
 
 This will create a _**coin_build**_ directory containing the build Visual Studio hierarchy. A Visual Studio Solution, **Coin.sln**, will be created as well as the **.vxproj** project files.
@@ -174,7 +174,7 @@ Use _cmake_ to generate a build environment with MYSYS2 Makefiles.
 The following should be run in a MSYS2 terminal:
 
 `````
-$ cmake -Hcoin -Bcoin_build -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=/c/Coin3D -DCOIN_BUILD_DOCUMENTATION=OFF -DMAGIC_LANTERN=ON
+$ cmake -Hcoin -Bcoin_build -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=/c/Coin3D -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON -DMAGIC_LANTERN=ON
 `````
 
 This will create a _**coin_build**_ directory containing the build Makefile hierarchy.
