@@ -41,7 +41,7 @@ NURBS rendering in Coin relies heavily on GLU 1.3. As Windows does not provide a
 To build and install superglu using the Visual Studio Environment, do the following:
 
 `````
-(1) git clone --recurse-submodules https://github.com/coin3d/superglu superglu
+(1) git clone --recurse-submodules https://github.com/magic-lantern-studio/superglu.git superglu
 (2) cmake -Hsuperglu -Bsuperglu_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D
 (3) cmake --build superglu_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
 (4) cmake --build superglu_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount
@@ -58,7 +58,7 @@ cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREF
 To build and install superglu using the MSYS2 Environment, do the following:
 
 `````
-(1) git clone --recurse-submodules https://github.com/coin3d/superglu superglu
+(1) git clone --recurse-submodules https://github.com/magic-lantern-studio/superglu.git superglu
 (2) cmake -Hsuperglu -Bsuperglu_build -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=/c/Coin3D
 (3) cd superglu_build
 (4) make install
