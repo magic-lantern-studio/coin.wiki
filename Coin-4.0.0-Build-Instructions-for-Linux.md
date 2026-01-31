@@ -2,7 +2,6 @@ This page describes how to build Coin v4.0.0 for the Ubuntu 22.04 LTS platform. 
 
 ## Table of Contents
 * [Build Dependencies](#build-dependencies)
-  * [Install Boost Libraries](#install-boost-libraries)
 * [Download the Source](#download-the-source)
 * [Run CMake](#run-cmake)
 * [Build Coin](#build-coin)
