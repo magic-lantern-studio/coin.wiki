@@ -17,7 +17,10 @@ Install the required tools and development libraries:
 sudo apt-get install git g++ mesa-common-dev libglu1-mesa-dev freeglut3-dev autoconf autogen doxygen cmake
 ````
 
-## Install Boost Libraries
+## Install Boost Libraries (Obsolete)
+
+>[!Note]
+> Boost is no longer required to build Coin v4.0.7). So go ahead and skip this step.
 
 Install the dependent Boost libraries:
 
