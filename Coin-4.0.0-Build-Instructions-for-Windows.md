@@ -38,6 +38,8 @@ NURBS rendering in Coin relies heavily on GLU 1.3. As Windows does not provide a
 
 ## Visual Studio Build Dependencies
 
+You will need to install Microsoft Visual Studio 2022 to use these instructions.
+
 ### Install CMake
 
 Download the CMake installation package, _**cmake-3.29.9-windows-x86_64.msi**_, from [Github Kitware Releases](https://github.com/Kitware/CMake/releases/tag/v3.29.9).
@@ -252,3 +254,7 @@ To create a package description for CMake, do the following:
 cd coin_build/cpack.d
 cpack --config windows.cmake
 `````
+
+# Visual Studio Code
+
+You can utilize Visual Studio Code with MSYS2 by following the instructions discussed [here](https://code.visualstudio.com/docs/cpp/config-mingw).
