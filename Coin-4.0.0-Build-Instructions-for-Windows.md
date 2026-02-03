@@ -106,7 +106,7 @@ To support doxygen image generation, you will need **dot**. dot is provided in t
 
 Retrieve the _msys2-x86_64-20251213.exe_ installer from the [MSYS2 Installer](https://www.msys2.org/docs/installer/) web site.
 
-Using this executable, install the toolchain in _C:/msys64_.
+Using this executable, install the toolchain in _C:\msys64_.
 
 ### Install Dependent Tools and Libraries
 
@@ -116,9 +116,19 @@ install what you need for development.
 The following packages should be installed:
 
 `````
+pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
+pacman -S mingw-w64-ucrt-x86_64-cmake
+pacman -S mingw-w64-ucrt-x86_64-boost
+pacman -S mingw-w64-ucrt-x86_64-doxygen
+`````
+
+The results should show something like the following installed packages:
+
+`````
 $ pacman -Qe
 autotools 2022.01.16-2
 base 2022.06-1
+base-devel 2024.11-1
 diffutils 3.12-1
 filesystem 2025.05.08-2
 git 2.52.0-2
@@ -126,11 +136,15 @@ mingw-w64-ucrt-x86_64-boost 1.90.0-1
 mingw-w64-ucrt-x86_64-cmake 4.2.1-1
 mingw-w64-ucrt-x86_64-doxygen 1.15.0-2
 mingw-w64-ucrt-x86_64-emacs 30.2-7
+mingw-w64-ucrt-x86_64-gdb 16.3-1
+mingw-w64-ucrt-x86_64-gdb-multiarch 16.3-1
+mingw-w64-ucrt-x86_64-libmangle-git 13.0.0.r354.g40ab95d18-1
 mingw-w64-ucrt-x86_64-make 4.4.1-4
-mingw-w64-x86_64-cmake 4.2.1-1
-mingw-w64-x86_64-make 4.4.1-4
+mingw-w64-ucrt-x86_64-tools-git 13.0.0.r354.g40ab95d18-1
+mingw-w64-ucrt-x86_64-winstorecompat-git 13.0.0.r354.g40ab95d18-1
 msys2-runtime 3.6.5-1
 tree 2.2.1-1
+vim 9.1.1957-1
 `````
 
 >[!Note]
