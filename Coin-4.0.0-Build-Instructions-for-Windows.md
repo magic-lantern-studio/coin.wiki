@@ -6,15 +6,15 @@ This page describes how to build Coin v4.0.0 for the Windows 11 platform. These 
 ## Table of Contents
 * [Build Dependencies](#build-dependencies)
   * [SuperGLU Dependency](#superglu-dependency)
-    * [Visual Studio SuperGLU Build](#visual-studio-superglu-build)
-    * [MSYS2 SuperGLU Build](#msys2-superglu-build)
   * [Visual Studio Build Dependencies](#visual-studio-build-dependencies)
     * [Install CMake](#install-cmake)
     * [Install Boost Libraries](#install-boost-libraries)
     * [Install Doxygen](#install-doxygen)
+    * [Visual Studio SuperGLU Build](#visual-studio-superglu-build)
   * [MSYS2 Build Dependencies](#msys2-build-dependencies)
     * [Install MSYS2 Toolchain](#install-msys2-toolchain)
     * [Install Dependent Tools and Libraries](#install-dependent-tools-and-libraries)
+    * [MSYS2 SuperGLU Build](#msys2-superglu-build)
 * [Download the Source](#download-the-source)
 * [Run CMake](#run-cmake)
 * [Build Coin](#build-coin)
@@ -35,40 +35,6 @@ Install the required tools and development libraries:
 ## SuperGLU Dependency
 
 NURBS rendering in Coin relies heavily on GLU 1.3. As Windows does not provide a proper GLU 1.3 implementation in its glu32.lib, you need to build and install superglu before building Coin. Otherwise, you will see tessellation artifacts.
-
-### Visual Studio SuperGLU Build
-
-To build and install superglu using the Visual Studio Environment, do the following:
-
-`````
-(1) git clone --recurse-submodules https://github.com/magic-lantern-studio/superglu.git superglu
-(2) cmake -Hsuperglu -Bsuperglu_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D
-(3) cmake --build superglu_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
-(4) cmake --build superglu_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount
-`````
-
-To build Coin with superglu you need to add the prefix path of its installation directory **-DCMAKE_PREFIX_PATH=C:\Coin3D** and **-DUSE_SUPERGLU=ON** to the CMake command line, e.g.
-
-`````
-cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DCMAKE_PREFIX_PATH=C:\Coin3D -DBOOST_ROOT=C:\Data\Boost-1.56.0 -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON
-`````
-
-### MYSYS2 SuperGLU Build
-
-To build and install superglu using the MSYS2 Environment, do the following:
-
-`````
-(1) git clone --recurse-submodules https://github.com/magic-lantern-studio/superglu.git superglu
-(2) cmake -Hsuperglu -Bsuperglu_build -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=/c/Coin3D
-(3) cd superglu_build
-(4) make install
-`````
-
-To build Coin with superglu you need to add the prefix path of its installation directory **-DCMAKE_PREFIX_PATH=/c/Coin3D** and **-DUSE_SUPERGLU=ON** to the CMake command line, e.g.
-
-`````
-cmake -Hcoin -Bcoin_build -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=/c/Coin3D -DCMAKE_PREFIX_PATH=/c/Coin3D -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON
-`````
 
 ## Visual Studio Build Dependencies
 
@@ -99,6 +65,23 @@ Execute the package and follow the instructions in the installer. Use the defaul
 #### Support for dot graphics
 
 To support doxygen image generation, you will need **dot**. dot is provided in the _Graphvix_ package and can be downloaded from https://graphviz.org/download/.
+
+### Visual Studio SuperGLU Build
+
+To build and install superglu using the Visual Studio Environment, do the following:
+
+`````
+(1) git clone --recurse-submodules https://github.com/magic-lantern-studio/superglu.git superglu
+(2) cmake -Hsuperglu -Bsuperglu_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D
+(3) cmake --build superglu_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
+(4) cmake --build superglu_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount
+`````
+
+To build Coin with superglu you need to add the prefix path of its installation directory **-DCMAKE_PREFIX_PATH=C:\Coin3D** and **-DUSE_SUPERGLU=ON** to the CMake command line, e.g.
+
+`````
+cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DCMAKE_PREFIX_PATH=C:\Coin3D -DBOOST_ROOT=C:\Data\Boost-1.56.0 -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON
+`````
 
 ## MSYS2 Build Dependencies
 
@@ -156,6 +139,23 @@ See the following web sites for package management tips and hints:
 
 * https://www.msys2.org/docs/package-management-tips/
 * https://wiki.archlinux.org/title/Pacman/Tips_and_tricks
+
+### MYSYS2 SuperGLU Build
+
+To build and install superglu using the MSYS2 Environment, do the following:
+
+`````
+(1) git clone --recurse-submodules https://github.com/magic-lantern-studio/superglu.git superglu
+(2) cmake -Hsuperglu -Bsuperglu_build -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=/c/Coin3D
+(3) cd superglu_build
+(4) make install
+`````
+
+To build Coin with superglu you need to add the prefix path of its installation directory **-DCMAKE_PREFIX_PATH=/c/Coin3D** and **-DUSE_SUPERGLU=ON** to the CMake command line, e.g.
+
+`````
+cmake -Hcoin -Bcoin_build -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=/c/Coin3D -DCMAKE_PREFIX_PATH=/c/Coin3D -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON
+`````
 
 # Download the Source
 
