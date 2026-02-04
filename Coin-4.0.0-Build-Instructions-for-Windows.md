@@ -23,6 +23,8 @@ This page describes how to build Coin v4.0.0 for the Windows 11 platform. These 
   * [Visual Studio Build](#visual-studio-build)
   * [MSYS2 Build](#msys2-build)
 * [Install Coin](#install-coin)
+  * [Visual Studio Installation](#visual-studio-installation)
+  * [MSYS2 Installation](#msys2-installation)
 * [Build CMake Package](#build-cmake-package)
 
 # Build Dependencies
@@ -240,9 +242,11 @@ cd coin_build
 make
 `````
 
-The **libCoin-80d.dll** artifact will be in _coin_build/bin_ and the accompanying library definition, libCoin.dll.a, will be in _coin_build/lib_.
+The **libCoin-80.dll** artifact will be in _coin_build/bin_ and the accompanying library definition, libCoin.dll.a, will be in _coin_build/lib_.
 
 # Install Coin
+
+## Visual Studio Installation
 
 To install the library, header files and documentation, do the following:
 
@@ -254,6 +258,17 @@ cmake --build coin_build --target INSTALL --config Release -- /nologo /verbosity
 > Use "_--config Debug_" to install the debug version of the library.
 
 The library will be installed in _C:\Coin3D\bin\Coin4.dll_. The header files will be installed in the _C:\Coin3D\include_ directory. HTML pages are populated in the _C:\Coin3D\share\doc\Coin\html_ directory.
+
+## MSYS2 Installation
+
+To install the library, headers files and documentation, do the following:
+
+`````
+cd coin_build
+make install
+`````
+
+The library will be installed in _/c/Coin3D/bin/libCoin_80.dll_. The header files will be installed in the _/c/Coin3D/include_ directory. HTML pages are populated in the _/c/Coin3D/share/doc/Coin/html_ directory.
 
 # Build CMake Package
 
