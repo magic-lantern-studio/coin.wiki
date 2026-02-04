@@ -17,6 +17,8 @@ This page describes how to build Coin v4.0.0 for the Windows 11 platform. These 
     * [MSYS2 SuperGLU Build](#msys2-superglu-build)
 * [Download the Source](#download-the-source)
 * [Run CMake](#run-cmake)
+  * [Visual Studio Environment](#visual-studio-environment)
+  * [MSYS2 Environment](#msys2-environment)
 * [Build Coin](#build-coin)
 * [Install Coin](#install-coin)
 * [Build CMake Package](#build-cmake-package)
