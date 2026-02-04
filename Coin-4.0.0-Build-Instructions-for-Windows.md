@@ -240,6 +240,7 @@ cd coin_build
 make
 `````
 
+The **libCoin-80d.dll** artifact will be in _coin_build/bin_ and the accompanying library definition, libCoin.dll.a, will be in _coin_build/lib_.
 
 # Install Coin
 
