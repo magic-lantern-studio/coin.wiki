@@ -20,6 +20,8 @@ This page describes how to build Coin v4.0.0 for the Windows 11 platform. These 
   * [Visual Studio Environment](#visual-studio-environment)
   * [MSYS2 Environment](#msys2-environment)
 * [Build Coin](#build-coin)
+  * [Visual Studio Build](#visual-studio-build)
+  * [MSYS2 Build](#msys2-build)
 * [Install Coin](#install-coin)
 * [Build CMake Package](#build-cmake-package)
 
@@ -205,6 +207,8 @@ This will create a _**coin_build**_ directory containing the build Makefile hier
 
 # Build Coin
 
+## Visual Studio Build
+
 Build the Coin library, **Coin4.dll**. In the Microsoft **cmd.exe** terminal, run:
 
 ````
@@ -215,7 +219,7 @@ The **Coin4.dll** artifact will be in _coin_build/bin_ and the accompanying libr
 >[!Note]
 > Use "_--config Debug_" to build the debug version of the library.
 
-## Troubleshooting
+### Troubleshooting
 
 If you see the messages
 
@@ -226,6 +230,16 @@ you may ignore them.
 
 This is not a bug - that's the way it's supposed to work.  It's a gentle, noisy warning that the Boost release you're using
 hasn't been tested with that msvc release (Visual Studio 2022).
+
+## MSYS2 Build
+
+Build the Coin library, **libCoin-80d.dll**. In the MSYS2 terminal, run:
+
+`````
+cd coin_build
+make
+`````
+
 
 # Install Coin
 
