@@ -183,6 +183,9 @@ cmake -Hcoin -Bcoin_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREF
 
 This will create a _**coin_build**_ directory containing the build Visual Studio hierarchy. A Visual Studio Solution, **Coin.sln**, will be created as well as the **.vxproj** project files.
 
+>[!Note]
+> To make a Debug version of the build, use -DCMAKE_BUILD_TYPE=Debug
+
 ## MSYS2 Environment
 
 Use _cmake_ to generate a build environment with MYSYS2 Makefiles.
@@ -194,6 +197,9 @@ $ cmake -Hcoin -Bcoin_build -G "MSYS Makefiles" -DCMAKE_INSTALL_PREFIX=/c/Coin3D
 `````
 
 This will create a _**coin_build**_ directory containing the build Makefile hierarchy.
+
+>[!Note]
+> To make a Debug version of the build, use -DCMAKE_BUILD_TYPE=Debug
 
 # Build Coin
 
