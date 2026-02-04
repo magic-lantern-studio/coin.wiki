@@ -142,7 +142,7 @@ See the following web sites for package management tips and hints:
 * https://www.msys2.org/docs/package-management-tips/
 * https://wiki.archlinux.org/title/Pacman/Tips_and_tricks
 
-### MYSYS2 SuperGLU Build
+### MSYS2 SuperGLU Build
 
 To build and install superglu using the MSYS2 Environment, do the following:
 
