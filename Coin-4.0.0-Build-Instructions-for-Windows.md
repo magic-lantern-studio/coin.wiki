@@ -26,6 +26,9 @@ This page describes how to build Coin v4.0.0 for the Windows 11 platform. These 
   * [Visual Studio Installation](#visual-studio-installation)
   * [MSYS2 Installation](#msys2-installation)
 * [Build CMake Package](#build-cmake-package)
+* [Visual Studio Code](#visual-studio-code)
+  * [CMake VS Code Configuration](#cmake-vs-code-configuration)
+    * [CMake VS Code MSYS2 Bash Shell](#cmake-vs-code-msys2-bash-shell)
 
 # Build Dependencies
 
