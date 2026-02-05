@@ -303,6 +303,11 @@ You can utilize Visual Studio Code with MSYS2 by following the instructions disc
 
 ## CMake VS Code Configuration
 
+After doing the basic MSYS2 integration with VS Code, you will still need to
+
+* Create a VS Code terminal definition for the MSYS2 UCRT64 shell
+* Create CMake Release and Debug configurations (see ".vscode/tasks.json" file).
+
 ### CMake VS Code MSYS2 Bash Shell
 
 In order to use CMake with VS Code you will also want to update the _settings.json_ file to include a terminal definition for the MSYS2 UCRT64 shell.
