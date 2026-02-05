@@ -296,3 +296,61 @@ cpack --config windows.cmake
 # Visual Studio Code
 
 You can utilize Visual Studio Code with MSYS2 by following the instructions discussed [here](https://code.visualstudio.com/docs/cpp/config-mingw).
+
+## CMake VS Code Configuration
+
+### CMake VS Code MSYS2 Bash Shell
+
+In order to use CMake with VS Code you will also want to update the _settings.json_ file to include a terminal definition for the MSYS2 UCRT64 shell.
+
+`````
+{
+    "C_Cpp.default.compilerPath": "C:/msys64/ucrt64/bin/gcc.exe",
+    "cmake.cmakePath": "C:/msys64/ucrt64/bin/cmake.exe",
+    "cmake.additionalCompilerSearchDirs": [
+        "C:/msys64/mingw32/bin",
+        "C:/msys64/mingw64/bin",
+        "C:/msys64/clang32/bin",
+        "C:/msys64/clang64/bin",
+        "C:/msys64/clangarm64/bin",
+        "C:/msys64/ucrt64/bin"
+    ],
+    "terminal.integrated.defaultProfile.windows": "MSYS2 Bash",
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "icon": "terminal-powershell"
+        },
+        "Command Prompt": {
+            "path": [
+                "${env:windir}\\Sysnative\\cmd.exe",
+                "${env:windir}\\System32\\cmd.exe"
+            ],
+            "args": [],
+            "icon": "terminal-cmd"
+        },
+        "Git Bash": {
+            "source": "Git Bash",
+            "icon": "terminal-git-bash"
+        },
+        "MSYS2 Bash": {
+            "path": "C:\\msys64\\usr\\bin\\bash.exe",
+            "args": ["--login", "-i"],
+            "env": {
+                "MSYSTEM": "UCRT64",
+                "CHERE_INVOKING": "1",
+                "MSYS2_PATH_TYPE": "inherit"
+             }
+        }
+    }
+}
+`````
+
+This will allow you to run the CMake build commands inside the VS Code terminal labeled as *bash*.
+
+### CMake VS Code MSYS2 Tasks
+
+The _tasks.json_ file (found in the _.vscode_ directory) contains useful tasks for generating the Release and Debug build configurations:
+
+* **build_release** - Create the _coin_build_release_ directory and build the Release configuration
+* **build_debug** - Create the _coin_build_debug_ directory and build the Debug configuration
