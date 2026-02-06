@@ -29,7 +29,8 @@ This page describes how to build Coin v4.0.0 for the Windows 11 platform. These 
 * [Visual Studio Code](#visual-studio-code)
   * [CMake VS Code Configuration](#cmake-vs-code-configuration)
     * [CMake VS Code MSYS2 Bash Shell](#cmake-vs-code-msys2-bash-shell)
-  *[CMake VS Code MSYS2 Tasks](#cmake-vs-code-msys2-tasks)
+    * [VS Code CMake Troubleshooting](#vs-code-cmake-troubleshooting)
+  * [CMake VS Code MSYS2 Tasks](#cmake-vs-code-msys2-tasks)
 
 # Build Dependencies
 
@@ -356,6 +357,10 @@ In order to use CMake with VS Code you will also want to update the _settings.js
 `````
 
 This will allow you to run the CMake build commands inside the VS Code terminal labeled as *bash*.
+
+### VS Code CMake Troubleshooting
+
+Additional information regarding the CMake configuration parameters can be found at [CMake Tools for Visual Studio Code](https://vector-of-bool.github.io/docs/vscode-cmake-tools/index.html) web site.
 
 ## CMake VS Code MSYS2 Tasks
 
