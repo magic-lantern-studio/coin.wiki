@@ -302,20 +302,21 @@ cpack --config windows.cmake
 
 You can utilize Visual Studio Code with MSYS2 by following the instructions discussed [here](https://code.visualstudio.com/docs/cpp/config-mingw).
 
-## CMake VS Code Configuration
+## VS Code Configuration for CMake
 
 After doing the basic MSYS2 integration with VS Code, you will still need to
 
+* Add default CMake configuration to _settings.json__ VS Code file
 * Create a VS Code terminal definition for the MSYS2 UCRT64 shell
 * Create CMake Release and Debug configurations (see ".vscode/tasks.json" file).
 
-### CMake VS Code MSYS2 Bash Shell
+### CMake VS Code Configuration
 
-In order to use CMake with VS Code you will also want to update the _settings.json_ file to include a terminal definition for the MSYS2 UCRT64 shell.
+You will need to configure the VS Code _settings.json_ file to override the default settings. Following is an example:
 
 `````
 {
-    "C_Cpp.default.compilerPath": "C:/msys64/ucrt64/bin/gcc.exe",
+    ....
     "cmake.cmakePath": "C:/msys64/ucrt64/bin/cmake.exe",
     "cmake.additionalCompilerSearchDirs": [
         "C:/msys64/mingw32/bin",
@@ -325,6 +326,29 @@ In order to use CMake with VS Code you will also want to update the _settings.js
         "C:/msys64/clangarm64/bin",
         "C:/msys64/ucrt64/bin"
     ],
+    "cmake.buildDirectory": "${workspaceFolder}/../coin_build",
+    "cmake.generator": "MSYS Makefiles",
+    "cmake.installPrefix": "/c/Coin3D",
+    "cmake.configureSettings": {
+        "COIN_BUILD_DOCUMENTATION": "OFF",
+        "USE_SUPERGLU": "ON",
+        "MAGIC_LANTERN": "ON"
+    },
+
+    ....
+}
+`````
+
+This will generate a _coin_build_ directory parallel to the Github _coin_ project directory.
+
+### CMake VS Code MSYS2 Bash Shell
+
+In order to use CMake with VS Code you will also want to update the _settings.json_ file to include a terminal definition for the MSYS2 UCRT64 shell.
+
+`````
+{
+    ...
+
     "terminal.integrated.defaultProfile.windows": "MSYS2 Bash",
     "terminal.integrated.profiles.windows": {
         "PowerShell": {
@@ -353,10 +377,13 @@ In order to use CMake with VS Code you will also want to update the _settings.js
              }
         }
     }
+
+    ...
 }
 `````
 
-This will allow you to run the CMake build commands inside the VS Code terminal labeled as *bash*.
+This will allow you to run the CMake build commands inside the VS Code terminal labeled as *bash*. All the packages that were installed in the
+above MSYS2 instructions will be available in this terminal shell.
 
 ### VS Code CMake Troubleshooting
 
