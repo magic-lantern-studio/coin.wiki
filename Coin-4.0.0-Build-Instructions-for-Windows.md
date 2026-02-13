@@ -82,7 +82,7 @@ To support doxygen image generation, you will need **dot**. dot is provided in t
 
 ### Visual Studio SuperGLU Build
 
-To build and install superglu using the Visual Studio Environment, do the following:
+To build and install superglu using the Visual Studio Environment, do the following in a **cmd** shell:
 
 `````
 (1) git clone --recurse-submodules https://github.com/magic-lantern-studio/superglu.git superglu
