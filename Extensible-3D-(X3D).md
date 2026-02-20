@@ -12,7 +12,13 @@ More information can be found on the Web3D web site, [What is X3D?](https://www.
 
 # X3D Standards
 
+The following X3D standards are relevant to the Coin library and tools.
+
 * https://www.web3d.org/standards/version/V3.0
+
+# Coin Implementation
+
+The [X3D branch](https://github.com/magic-lantern-studio/coin/tree/X3D) in the Coin repository is an implementation of the X3D standard. It is currently a work-in-progress and has not yet been released for general consumption. Use at your own risk.
 
 # Resources
 
