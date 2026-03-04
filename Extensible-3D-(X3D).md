@@ -20,6 +20,17 @@ The following X3D standards are relevant to the Coin library and tools.
 
 The [X3D branch](https://github.com/magic-lantern-studio/coin/tree/X3D) in the Coin repository is an implementation of the X3D standard. It is currently a work-in-progress and has not yet been released for general consumption. Use at your own risk.
 
+## Linux Build Instructions
+
+To build support for X3D, use the following commands:
+
+`````
+cmake -Hcoin -Bcoin_x3d_release_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DHAVE_X3D=ON -DHAVE_VRML97=OFF
+cd coin_x3d_release_build
+make
+make install
+`````
+
 # Resources
 
 * https://www.web3d.org/
