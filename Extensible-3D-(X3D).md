@@ -28,9 +28,11 @@ The [X3D branch](https://github.com/magic-lantern-studio/coin/tree/X3D) in the C
 
 The Coin 4.0.0 source code resides on Github (https://github.com/magic-lantern-studio/coin). It is in a Git repository and the following command can be used to retrieve the source:
 
+`````
 git clone --recurse-submodules --branch X3D https://github.com/magic-lantern-studio/coin coin
+`````
 
-The source tree will be cloned into the _coin_ directory. Also, the branch will be set to _X3D_, bringing in all the modifications made to support the X3D projects.
+The source tree will be cloned into the _coin_ directory. Also, the branch will be set to _X3D_, bringing in all the modifications made to support Extensible 3D projects.
 
 ### Create and Build Source
 
