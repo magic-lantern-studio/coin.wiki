@@ -1,3 +1,5 @@
+This page provides information on the Coin support for X3D.
+
 # X3D Overview
 
 The X3D standard is an extensible framework and ecosystem for describing, composing, simulating, and collaboratively navigating and constructing 3D scenes. It originated from VRML and is extensible, interoperable, and runs on all platforms including desktops, tablets, and phones.
@@ -21,6 +23,16 @@ The following X3D standards are relevant to the Coin library and tools.
 The [X3D branch](https://github.com/magic-lantern-studio/coin/tree/X3D) in the Coin repository is an implementation of the X3D standard. It is currently a work-in-progress and has not yet been released for general consumption. Use at your own risk.
 
 ## Linux Build Instructions
+
+### Download the Source
+
+The Coin 4.0.0 source code resides on Github (https://github.com/magic-lantern-studio/coin). It is in a Git repository and the following command can be used to retrieve the source:
+
+git clone --recurse-submodules --branch X3D https://github.com/magic-lantern-studio/coin coin
+
+The source tree will be cloned into the _coin_ directory. Also, the branch will be set to _X3D_, bringing in all the modifications made to support the X3D projects.
+
+### Create and Build Source
 
 To build support for X3D, use the following commands:
 
