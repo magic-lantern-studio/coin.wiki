@@ -16,7 +16,12 @@ More information can be found on the Web3D web site, [What is X3D?](https://www.
 
 The following X3D standards are relevant to the Coin library and tools.
 
+## V3.0 - ISO/IEC 19775:2004
+
+The initial release of the X3D Coin implementation will be for V3.0 of the specification. This will be a base on which more current versions of the specification may be constructed.
+
 * https://www.web3d.org/standards/version/V3.0
+* Node Definitions: 9775-1, ISO/IEC 19775:2004, V3.0, **X3D Abstract : Node Definitions**, IS 2005-11-10, [HTML](https://www.web3d.org/documents/specifications/19775-1/V3.0/index.html)
 
 # Coin Implementation
 
