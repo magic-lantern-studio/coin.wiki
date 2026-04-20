@@ -52,4 +52,5 @@ make install
 
 # Resources
 
-* https://www.web3d.org/
+* Web3D Organization: https://www.web3d.org/
+* X3D Specifications - ISO/IEC-19775-1: https://www.web3d.org/standards/number/19775-1
