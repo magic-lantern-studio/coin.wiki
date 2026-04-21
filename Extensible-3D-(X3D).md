@@ -1,5 +1,13 @@
 This page provides information on the Coin support for X3D.
 
+## Table of Contents
+
+* [X3D Overview](#x3d-overview)
+* [X3D Standards](#x3d-standards)
+* [Coin Implementation](#coin-implementation)
+* [Build Instructions](#build-instructions)
+  * [Download the Source](#download-the-source)
+
 # X3D Overview
 
 The X3D standard is an extensible framework and ecosystem for describing, composing, simulating, and collaboratively navigating and constructing 3D scenes. It originated from VRML and is extensible, interoperable, and runs on all platforms including desktops, tablets, and phones.
