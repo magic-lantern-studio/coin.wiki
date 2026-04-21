@@ -70,9 +70,8 @@ To build support for X3D, use the following commands:
 
 `````
 cmake -Hcoin -Bcoin_x3d_release_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DHAVE_X3D=ON -DHAVE_VRML97=OFF
-cd coin_x3d_release_build
-make
-make install
+
+cmake --build coin_x3d_release_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
 `````
 
 # Resources
