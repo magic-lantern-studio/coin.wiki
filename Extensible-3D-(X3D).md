@@ -7,6 +7,9 @@ This page provides information on the Coin support for X3D.
 * [Coin Implementation](#coin-implementation)
 * [Build Instructions](#build-instructions)
   * [Download the Source](#download-the-source)
+  * [Linux Build Instructions](#linux-build-instructions)
+  * [Windows 11 Build Instructions](#windows-11-build-instrutions)
+* [Resources](#resources)
 
 # X3D Overview
 
