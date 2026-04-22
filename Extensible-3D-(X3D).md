@@ -64,13 +64,20 @@ make install
 `````
 ## Windows 11 Build Instructions
 
+Use these instructions to build using **Visual Studio 17 2022** makefiles.
+
 ### Create and Build Source
 
 To build support for X3D, use the following commands:
 
 `````
-cmake -Hcoin -Bcoin_x3d_release_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DHAVE_X3D=ON -DHAVE_VRML97=OFF
+cmake -Hcoin -Bcoin_x3d_release_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON -DHAVE_X3D=ON -DHAVE_VRML97=OFF
+`````
+This will create the _coin_x3d_release_build_ build directory for X3D.
 
+Now build the the source using:
+
+`````
 cmake --build coin_x3d_release_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
 `````
 
