@@ -72,7 +72,11 @@ make install
 `````
 ## Windows 11 Build Instructions
 
-Use these instructions to build using **Visual Studio 17 2022** makefiles.
+Use these instructions to build using **Visual Studio 17 2022** Makefiles.
+
+### Dependencies
+
+Windows platforms require the SuperGLU library for NURBS rendering. Instructions for building SuperGLU can be found at [Visual Studio SuperGLU Build](https://github.com/magic-lantern-studio/coin/wiki/Coin-4.0.0-Build-Instructions-for-Windows#visual-studio-superglu-build)
 
 ### Create and Build Source
 
