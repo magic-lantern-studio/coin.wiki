@@ -52,12 +52,20 @@ The source tree will be cloned into the _coin_ directory. Also, the branch will 
 
 ## Linux Build Instructions
 
+Use these instructions to build X3D for the Ubuntu 24.04 LTS 64-bit platform.
+
 ### Create and Build Source
 
 To build support for X3D, use the following commands:
 
 `````
 cmake -Hcoin -Bcoin_x3d_release_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DHAVE_X3D=ON -DHAVE_VRML97=OFF
+`````
+This will create the _coin_x3d_release_build_ build directory for X3D.
+
+Now build the the source using:
+
+`````
 cd coin_x3d_release_build
 make
 make install
