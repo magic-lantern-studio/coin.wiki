@@ -1,3 +1,9 @@
+Coin was originally designed for VRML 1.0 and VRML 2.0 (VRML97).
+
+# Build Hints
+
+Use the "-DHAVE_VRML97=ON" option to CMake when generating the build environment. VRML support is turned on by default.
+
 # Resources
 
- * https://web.archive.org/web/19980113080340/http://vrml.org/Specifications/VRML97/
+ * [VRML97 Specifications](https://web.archive.org/web/19980113080340/http://vrml.org/Specifications/VRML97/)
