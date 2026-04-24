@@ -99,3 +99,4 @@ cmake --build coin_x3d_release_build --target ALL_BUILD --config Release -- /nol
 
 * Web3D Organization: https://www.web3d.org/
 * X3D Specifications - ISO/IEC-19775-1: https://www.web3d.org/standards/number/19775-1
+* Testing and Examples: https://www.web3d.org/x3d/content/examples/Basic/#X3dSpecifications
