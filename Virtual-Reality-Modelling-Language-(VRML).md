@@ -7,3 +7,4 @@ Use the "**-DHAVE_VRML97=ON**" option to CMake when generating the build environ
 # Resources
 
  * [VRML97 Specifications](https://web.archive.org/web/19980113080340/http://vrml.org/Specifications/VRML97/)
+ * [Coin VRML Nodes](https://www.coin3d.org/coin/group__coin__VRMLnodes.html)
