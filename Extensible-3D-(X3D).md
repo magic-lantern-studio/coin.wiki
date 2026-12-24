@@ -10,6 +10,7 @@ This page provides information on the Coin support for X3D.
 * [Build Instructions](#build-instructions)
   * [Download the Source](#download-the-source)
   * [Build Options](#build-options)
+  * [Scripting with QuickJS-ng](#scripting-with-quickjs-ng)
   * [Linux Build Instructions](#linux-build-instructions)
     * [Create and Build Source](#create-and-build-source)
   * [Windows 11 Build Instructions](#windows-11-build-instructions)
@@ -62,7 +63,7 @@ X3D support is a work-in-progress and has not yet been released for general cons
 * [X3D](https://github.com/magic-lantern-studio/coin/tree/X3D) is the earlier implementation, based on V3.0 of the specification.
 
 >[!Note]
-> The build instructions on this page are for the **X3D-v3.3** branch. Phases 0 to 2 are in place: the 50 nodes of the Interchange profile, and the sensors, event utilities, prototypes, _Inline_, _IMPORT_ and _EXPORT_ of the Interactive profile. X3D files can be read in the Classic VRML (_.x3dv_) and XML (_.x3d_) encodings. Scripts, text, sound and the other nodes of later phases are not supported yet.
+> The build instructions on this page are for the **X3D-v3.3** branch. Phases 0 to 3 are in place: the 88 nodes needed for the Interchange, Interactive and Immersive profiles, prototypes, the Scene Access Interface (SAI) for C++, and ECMAScript in _Script_ nodes. X3D files can be read in the Classic VRML (_.x3dv_) and XML (_.x3d_) encodings. For movies, the application has to supply a video decoder. Java, writing of X3D files and the nodes of later phases are not supported yet.
 
 ## Testing
 
@@ -85,8 +86,24 @@ The source tree will be cloned into the _coin_ directory. Also, the branch will 
 | Option | Default | Description |
 |---|---|---|
 | **HAVE_X3D** | OFF | Set to ON to include X3D support. |
+| **HAVE_X3D_SCRIPTING** | OFF | Set to ON to run ECMAScript in X3D scenes. Needs **HAVE_X3D** and [QuickJS-ng](#scripting-with-quickjs-ng). |
 | **HAVE_VRML97** | ON | X3D does not depend on VRML97. Add **-DHAVE_VRML97=OFF** to build X3D without it. |
 | **COIN_BUILD_TESTS** | ON | Builds the test suite. Add **-DCOIN_BUILD_TESTS=OFF** for a faster build without the tests. |
+
+## Scripting with QuickJS-ng
+
+ECMAScript in X3D scenes is run by [QuickJS-ng](https://github.com/quickjs-ng/quickjs). It is only needed with **HAVE_X3D_SCRIPTING**. Version 0.19.0 has been tested, on Linux.
+
+To build and install it, use the following commands:
+
+`````
+git clone --depth 1 --branch v0.19.0 https://github.com/quickjs-ng/quickjs quickjs
+cmake -S quickjs -B quickjs_build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_INSTALL_PREFIX=/usr/local
+cmake --build quickjs_build --parallel 4
+sudo cmake --install quickjs_build
+`````
+
+Then add **-DHAVE_X3D_SCRIPTING=ON** to the _cmake_ command which creates the Coin build directory. If QuickJS-ng is installed in another place, also add **-DCMAKE_PREFIX_PATH=** with that directory.
 
 ## Linux Build Instructions
 
