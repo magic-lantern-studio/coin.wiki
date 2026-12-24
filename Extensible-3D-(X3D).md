@@ -62,7 +62,7 @@ X3D support is a work-in-progress and has not yet been released for general cons
 * [X3D](https://github.com/magic-lantern-studio/coin/tree/X3D) is the earlier implementation, based on V3.0 of the specification.
 
 >[!Note]
-> The build instructions on this page are for the **X3D-v3.3** branch. Only the foundation (Phase 0) is in place: the X3D type information and field types, and the _Box_, _Group_, _Material_ and _PositionInterpolator_ nodes. X3D files can not be read yet.
+> The build instructions on this page are for the **X3D-v3.3** branch. Phases 0 to 2 are in place: the 50 nodes of the Interchange profile, and the sensors, event utilities, prototypes, _Inline_, _IMPORT_ and _EXPORT_ of the Interactive profile. X3D files can be read in the Classic VRML (_.x3dv_) and XML (_.x3d_) encodings. Scripts, text, sound and the other nodes of later phases are not supported yet.
 
 ## Testing
 

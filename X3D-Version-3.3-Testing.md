@@ -1,12 +1,12 @@
-This page describes how X3D support in Coin is tested, and the results for **Phase 1 (Interchange profile)**, commit `89336ed8c` on branch `X3D-v3.3`. Results are from 24 December 2026.
+This page describes how X3D support in Coin is tested, and the results for **Phase 2 (Interactive profile)**, commit `2456f3b7b` on branch `X3D-v3.3`. Results are from 24 December 2026.
 
-Phase 1 covers the 50 nodes of the Interchange profile, and reading files in the Classic VRML (`.x3dv`) and XML (`.x3d`) encodings. Prototypes, scripts and the nodes of other profiles are not supported yet. They are left out of the scene, with a warning.
+So far, 71 nodes can be used, and files can be read in the Classic VRML (`.x3dv`) and XML (`.x3d`) encodings. Phase 1 added the 50 nodes of the Interchange profile. Phase 2 added sensors, event utilities, `Switch`, `ElevationGrid`, point and spot lights, prototypes, `Inline`, `IMPORT` and `EXPORT`. Scripts and the nodes of later phases are not supported yet. They are left out of the scene, with a warning.
 
 ## Results at a glance
 
-- The 30 X3D tests pass, with VRML97 on and off.
-- 317 conformance scenes give the same scene from both encodings.
-- 275,233 damaged files were read without a crash or memory error.
+- The 41 X3D tests pass, with VRML97 on and off.
+- 450 conformance scenes give the same scene from both encodings.
+- 1,003,627 damaged files were read without a crash or memory error.
 - None of Coin's existing tests newly fail in any combination of the VRML97 and X3D options.
 - With X3D off, the library exports exactly the same symbols as `master`.
 - Only Linux has been tested. See [Not covered yet](#not-covered-yet).
@@ -43,6 +43,8 @@ cmake --build build-x3d-san --target CoinX3DTest
 ctest --test-dir build-x3d-san -R '^X3D_' --output-on-failure
 ```
 
+With GCC 13, `X3D_touch`, `X3D_drag`, `X3D_anchor` and `X3D_externalfiles` are reported as failed in this build, although their checks pass. The sanitizer reports the cast from `SoPath` to `SoFullPath` in `X3DPointer.cpp`, which is the usual way to get a full path in Open Inventor. Its message printer then leaks a few bytes, which is what makes the tests fail. To run them without leak detection, put `ASAN_OPTIONS=detect_leaks=0` before the last command.
+
 ## What the X3D tests check
 
 The source is in `testsuite/x3d`.
@@ -67,14 +69,21 @@ The source is in `testsuite/x3d`.
 | `X3D_lights` | Which shapes a light is for, and its colour and ambient intensity |
 | `X3D_bindable`, `X3D_background` | Binding a node, the camera for a viewpoint, and the sky, ground and images of a background |
 | `X3D_time` | Start, stop, loop, pause, restart and fields which can not change while active |
-| `X3D_readfields` | Every field of all 50 nodes is read from both encodings |
+| `X3D_readfields` | Every field of all 71 nodes is read from both encodings |
 | `X3D_readscene` | One scene in both encodings gives the same nodes, shared nodes, routes and header information |
-| `X3D_readerrors` | Messages for errors and for what is not supported, and the limits on size, depth and repeated use |
+| `X3D_readerrors` | Messages for errors and for what is not supported, and the limits on size, depth, repeated use and prototypes |
 | `X3D_readfiles` | Reading through `SoDB`, from an Inventor `File` node, and images next to a scene |
 | `X3D_scene` | Binding stacks, the camera which follows the viewpoint, global lights and the bound background |
+| `X3D_events` | The order and time of events, routes in a loop, and the Boolean, integer and time utilities |
+| `X3D_switch`, `X3D_elevationgrid`, `X3D_pointlights` | The chosen child, the surface of a grid, and point and spot lights |
+| `X3D_touch`, `X3D_drag`, `X3D_anchor` | Touch, plane, sphere and cylinder sensors, and following a link, with simulated mouse events |
+| `X3D_keys` | Key and string sensors, with simulated key events |
+| `X3D_environmental` | Proximity and visibility sensors when the viewer moves |
+| `X3D_prototypes` | The same prototypes in both encodings: default values, nodes as values, nested prototypes, routes to and from instances, and copying |
+| `X3D_externalfiles` | Prototypes in other files, `Inline`, `IMPORT` and `EXPORT`, files which are loaded later or removed, and files inside themselves |
 | `X3D_NoSymbolsWhenDisabled` | Only in Linux builds with X3D off: the shared library exports no X3D symbols |
 
-## Phase 1 results
+## Phase 2 results
 
 ### Test suite
 
@@ -82,22 +91,22 @@ The source is in `testsuite/x3d`.
 |---|---|---|---|---|---|
 | On | Off | 1,165 | 1,146 | 19 | 0 |
 | Off | Off | 1,135 | 1,116 | 19 | 0 |
-| On | On | 1,194 | 1,175 | 19 | 0 |
-| Off | On | 1,164 | 1,145 | 19 | 0 |
+| On | On | 1,205 | 1,186 | 19 | 0 |
+| Off | On | 1,175 | 1,156 | 19 | 0 |
 
 For comparison, `master` at `4aed145f7` passes 1,145 of 1,164 tests with VRML97 on, and 1,115 of 1,134 with it off.
 
-All four combinations compile with `COIN_STRICT_WARNINGS=ON`. The 30 X3D tests also pass in the sanitizer build, with no errors reported.
+All four combinations compile with `COIN_STRICT_WARNINGS=ON`. The checks of all 41 X3D tests also pass in the sanitizer build. The only report is the cast described under [With memory checks](#with-memory-checks).
 
 ### Conformance scenes
 
-317 scenes from the Web3D [conformance archive](https://www.web3d.org/x3d/content/examples/ConformanceNist/index.html) were read in the sanitizer build, each from its `.x3d` and `.x3dv` file. Both gave the same scene in all cases. This compares the encodings with each other. A sample of the scenes was also drawn and looked at.
+450 scenes from the Web3D [conformance archive](https://www.web3d.org/x3d/content/examples/ConformanceNist/index.html) were read in the sanitizer build, each from its `.x3d` and `.x3dv` file. Both gave the same scene in all cases. This compares the encodings with each other. A sample of the 317 scenes used in Phase 1 was also drawn and looked at. The 133 scenes added for Phase 2 were not.
 
-At most 12 scenes were taken from each folder. The folders for text, sound, movies, scripts, prototypes, and most sensors and grouping nodes of later phases were not used. Many of the scenes have some nodes which are not supported yet, and those are left out of both results.
+The scenes for Phase 2 are those for sensors, `Anchor`, `Switch`, `Inline`, `PROTO` and `EXTERNPROTO`. For Phase 1, at most 12 scenes were taken from each folder. The folders for text, sound, movies, scripts and the nodes of later phases were not used. Many of the scenes have some nodes which are not supported yet, and those are left out of both results.
 
 ### Damaged files
 
-A separate program made random changes to X3D files, and then read, copied and traversed the result in the sanitizer build. It read 275,233 files, of which 90,051 were still valid enough to give a scene. There were no crashes, memory errors or leaks. An earlier run found a problem in `SoInput` which is also on `master`: a debug build stops if the first line of a file is an unknown header with a null byte. Such headers were left out of this run.
+A separate program made random changes to X3D files, and then read, copied and traversed the result in the sanitizer build. For Phase 2, the files also had prototypes, `Inline` and imports, and events were sent in the scenes. It read 1,003,627 files, of which 516,079 were still valid enough to give a scene. There were no crashes or memory errors. Leaks were checked for 422,465 of the files, and there were none. The undefined-behaviour check reported a shift of a negative number in the string hash of Coin, `src/base/string.cpp`, which is also on `master`. An earlier run found a problem in `SoInput` which is also on `master`: a debug build stops if the first line of a file is an unknown header with a null byte. Such headers were left out of this run.
 
 The conformance scenes and these two programs are not part of the test suite.
 
@@ -105,8 +114,8 @@ The conformance scenes and these two programs are not part of the test suite.
 
 | VRML97 | `master` | X3D off | X3D on |
 |---|---|---|---|
-| On | 23,999 | 23,999, identical | 25,767, only additions |
-| Off | 21,918 | 21,918, identical | 23,686, only additions |
+| On | 23,999 | 23,999, identical | 26,560, only additions |
+| Off | 21,918 | 21,918, identical | 24,479, only additions |
 
 With X3D off, no X3D headers are installed.
 
@@ -136,6 +145,7 @@ These 19 tests fail on the test computer with and without the X3D work. The caus
 
 - **CI:** jobs for the VRML97 and X3D combinations are in the workflow but have not run. They start on a pull request to `master`, or by hand.
 - **Windows and macOS:** not built or tested. CI has a Windows build for X3D without VRML97, but no macOS build with X3D on.
-- **Interactive viewers:** rendering was checked with Coin's off-screen renderer only.
+- **Interactive viewers:** rendering was checked with Coin's off-screen renderer only, and the sensors with simulated mouse and key events.
+- **Appearance of the Phase 2 scenes:** the new conformance scenes were read and compared, but not looked at.
 - **VRML97 comparison:** VRML97 is covered by the existing tests. A comparison of the same VRML files with and without X3D is planned.
 - **Nodes of later phases:** conformance scenes are only checked for the nodes which are supported now.
