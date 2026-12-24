@@ -5,8 +5,11 @@ This page provides information on the Coin support for X3D.
 * [X3D Overview](#x3d-overview)
 * [X3D Standards](#x3d-standards)
 * [Coin Implementation](#coin-implementation)
+  * [Branches](#branches)
+  * [Testing](#testing)
 * [Build Instructions](#build-instructions)
   * [Download the Source](#download-the-source)
+  * [Build Options](#build-options)
   * [Linux Build Instructions](#linux-build-instructions)
     * [Create and Build Source](#create-and-build-source)
   * [Windows 11 Build Instructions](#windows-11-build-instructions)
@@ -39,7 +42,19 @@ The initial release of the X3D Coin implementation will be for V3.0 of the speci
 
 # Coin Implementation
 
-The [X3D branch](https://github.com/magic-lantern-studio/coin/tree/X3D) in the Coin repository is an implementation of the X3D standard. It is currently a work-in-progress and has not yet been released for general consumption. Use at your own risk.
+X3D support is a work-in-progress and has not yet been released for general consumption. Use at your own risk.
+
+## Branches
+
+* [X3D-v3.3](https://github.com/magic-lantern-studio/coin/tree/X3D-v3.3) is the current development branch. It is implementing V3.3 of the specification on top of the latest Coin _master_ branch. The first release target is the Immersive profile.
+* [X3D](https://github.com/magic-lantern-studio/coin/tree/X3D) is the earlier implementation, based on V3.0 of the specification.
+
+>[!Note]
+> The build instructions on this page are for the **X3D-v3.3** branch. Only the foundation (Phase 0) is in place: the X3D type information and field types, and the _Box_, _Group_, _Material_ and _PositionInterpolator_ nodes. X3D files can not be read yet.
+
+## Testing
+
+See [[X3D Version 3.3 Testing]] for how to run the X3D tests, and for the current results.
 
 # Build Instructions
 
@@ -48,34 +63,52 @@ The [X3D branch](https://github.com/magic-lantern-studio/coin/tree/X3D) in the C
 The Coin 4.0.0 source code resides on Github (https://github.com/magic-lantern-studio/coin). It is in a Git repository and the following command can be used to retrieve the source:
 
 `````
-git clone --recurse-submodules --branch X3D https://github.com/magic-lantern-studio/coin coin
+git clone --recurse-submodules --branch X3D-v3.3 https://github.com/magic-lantern-studio/coin coin
 `````
 
-The source tree will be cloned into the _coin_ directory. Also, the branch will be set to _X3D_, bringing in all the modifications made to support Extensible 3D projects.
+The source tree will be cloned into the _coin_ directory. Also, the branch will be set to _X3D-v3.3_, bringing in all the modifications made to support Extensible 3D projects.
+
+## Build Options
+
+| Option | Default | Description |
+|---|---|---|
+| **HAVE_X3D** | OFF | Set to ON to include X3D support. |
+| **HAVE_VRML97** | ON | X3D does not depend on VRML97. Add **-DHAVE_VRML97=OFF** to build X3D without it. |
+| **COIN_BUILD_TESTS** | ON | Builds the test suite. Add **-DCOIN_BUILD_TESTS=OFF** for a faster build without the tests. |
 
 ## Linux Build Instructions
 
 Use these instructions to build X3D for the Ubuntu 24.04 LTS 64-bit platform.
+
+The required tools and libraries are listed in [Build Dependencies](https://github.com/magic-lantern-studio/coin/wiki/Coin-4.0.0-Build-Instructions-for-Linux#build-dependencies).
 
 ### Create and Build Source
 
 To build support for X3D, use the following commands:
 
 `````
-cmake -Hcoin -Bcoin_x3d_release_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DHAVE_X3D=ON -DHAVE_VRML97=OFF
+cmake -S coin -B coin_x3d_release_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DHAVE_X3D=ON
 `````
 This will create the _coin_x3d_release_build_ build directory for X3D.
 
-Now build the the source using:
+Now build the source using:
 
 `````
-cd coin_x3d_release_build
-make
-make install
+cmake --build coin_x3d_release_build --parallel 4
 `````
+
+To install the library and header files, use:
+
+`````
+sudo cmake --install coin_x3d_release_build
+`````
+
 ## Windows 11 Build Instructions
 
 Use these instructions to build using **Visual Studio 17 2022** Makefiles.
+
+>[!Note]
+> The X3D-v3.3 branch has not been built on Windows yet, so these instructions are untested.
 
 ### Dependencies
 
@@ -86,14 +119,20 @@ Windows platforms require the SuperGLU library for NURBS rendering. Instructions
 To build support for X3D, use the following commands:
 
 `````
-cmake -Hcoin -Bcoin_x3d_release_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON -DHAVE_X3D=ON -DHAVE_VRML97=OFF
+cmake -S coin -B coin_x3d_release_build -G "Visual Studio 17 2022" -A x64 -DCMAKE_INSTALL_PREFIX=C:\Coin3D -DCMAKE_PREFIX_PATH=C:\Coin3D -DCOIN_BUILD_DOCUMENTATION=OFF -DUSE_SUPERGLU=ON -DHAVE_X3D=ON
 `````
 This will create the _coin_x3d_release_build_ build directory for X3D.
 
-Now build the the source using:
+Now build the source using:
 
 `````
 cmake --build coin_x3d_release_build --target ALL_BUILD --config Release -- /nologo /verbosity:minimal /maxcpucount
+`````
+
+To install the library and header files, use:
+
+`````
+cmake --build coin_x3d_release_build --target INSTALL --config Release -- /nologo /verbosity:minimal /maxcpucount
 `````
 
 # Resources
