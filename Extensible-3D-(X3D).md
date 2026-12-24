@@ -33,12 +33,24 @@ More information can be found on the Web3D web site, [What is X3D?](https://www.
 
 The following X3D standards are relevant to the Coin library and tools.
 
+## V3.3 - ISO/IEC 19775:2013
+
+The first release of the X3D Coin implementation will target the Immersive profile of V3.3 of the specification. Support for the rest of the Full profile will follow.
+
+* https://www.web3d.org/standards/version/V3.3
+* ISO/IEC 19775-1:2013, V3.3, **X3D Architecture and Base Components**, [HTML](https://www.web3d.org/documents/specifications/19775-1/V3.3/index.html)
+* ISO/IEC 19775-2:2015, V3.3, **X3D Scene Access Interface (SAI)**, [HTML](https://www.web3d.org/documents/specifications/19775-2/V3.3/index.html)
+* ISO/IEC 19776-1:2015, V3.3, **X3D Encodings: XML**, [HTML](https://www.web3d.org/documents/specifications/19776-1/V3.3/index.html)
+* ISO/IEC 19776-2:2015, V3.3, **X3D Encodings: Classic VRML**, [HTML](https://www.web3d.org/documents/specifications/19776-2/V3.3/index.html)
+* ISO/IEC 19776-3:2015, V3.3, **X3D Encodings: Compressed Binary**, [HTML](https://www.web3d.org/documents/specifications/19776-3/V3.3/index.html)
+* ISO/IEC 19777-1, V3.3, **X3D Language Bindings: ECMAScript**, [HTML](https://www.web3d.org/documents/specifications/19777-1/V3.3/index.html)
+
 ## V3.0 - ISO/IEC 19775:2004
 
-The initial release of the X3D Coin implementation will be for V3.0 of the specification. This will be a base on which more current versions of the specification may be constructed.
+The earlier _X3D_ branch is based on V3.0 of the specification.
 
 * https://www.web3d.org/standards/version/V3.0
-* 9775-1, ISO/IEC 19775:2004, V3.0, **X3D Abstract : Node Definitions**, IS 2005-11-10, [HTML](https://www.web3d.org/documents/specifications/19775-1/V3.0/index.html)
+* ISO/IEC 19775-1:2004, V3.0, **X3D Abstract : Node Definitions**, IS 2005-11-10, [HTML](https://www.web3d.org/documents/specifications/19775-1/V3.0/index.html)
 
 # Coin Implementation
 
