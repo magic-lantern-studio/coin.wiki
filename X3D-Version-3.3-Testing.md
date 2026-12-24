@@ -1,10 +1,12 @@
-This page describes how X3D support in Coin is tested, and the results for **Phase 0 (Foundation)**, commit `2d1198358` on branch `X3D-v3.3`. Results are from 24 December 2026.
+This page describes how X3D support in Coin is tested, and the results for **Phase 1 (Interchange profile)**, commit `89336ed8c` on branch `X3D-v3.3`. Results are from 24 December 2026.
 
-Phase 0 covers the `HAVE_X3D` build option, the X3D type table, seven field classes, and the nodes `Box`, `Group`, `Material` and `PositionInterpolator`. X3D files cannot be read yet, so there are no file format or conformance tests.
+Phase 1 covers the 50 nodes of the Interchange profile, and reading files in the Classic VRML (`.x3dv`) and XML (`.x3d`) encodings. Prototypes, scripts and the nodes of other profiles are not supported yet. They are left out of the scene, with a warning.
 
 ## Results at a glance
 
-- The nine X3D tests pass, with VRML97 on and off.
+- The 30 X3D tests pass, with VRML97 on and off.
+- 317 conformance scenes give the same scene from both encodings.
+- 275,233 damaged files were read without a crash or memory error.
 - None of Coin's existing tests newly fail in any combination of the VRML97 and X3D options.
 - With X3D off, the library exports exactly the same symbols as `master`.
 - Only Linux has been tested. See [Not covered yet](#not-covered-yet).
@@ -27,7 +29,7 @@ cmake --build build-x3d
 
 Add `-DHAVE_VRML97=OFF` to test X3D without VRML97. `HAVE_X3D` is off by default.
 
-`X3D_render` needs an OpenGL context. Without one, it is reported as skipped. On a computer with no display, run `ctest` under `xvfb-run`.
+The tests which draw need an OpenGL context. Without one, they are reported as skipped, except `X3D_scene`, which only leaves out its drawing checks. On a computer with no display, run `ctest` under `xvfb-run`.
 
 ### With memory checks
 
@@ -56,9 +58,23 @@ The source is in `testsuite/x3d`.
 | `X3D_material` | Colours, shininess and transparency reach the traversal state |
 | `X3D_interpolator` | Values between, at and outside the keys, when events are sent, routes and copying |
 | `X3D_render` | An animated box is drawn in the right place, `solid` works, and the image is identical to Coin's `SoCube` |
+| `X3D_shapes`, `X3D_shapenode`, `X3D_rendershapes` | Sphere, cone and cylinder, and shapes with and without an appearance or material |
+| `X3D_transform` | The transformation, bounding box and matrix |
+| `X3D_properties` | Coordinates, normals, colours and texture coordinates |
+| `X3D_interpolators` | The other interpolators, including colours in HSV space |
+| `X3D_faceset`, `X3D_trianglesets`, `X3D_lines` | Triangles, normals, colours and indices of the face, triangle, line and point sets, including indices out of range |
+| `X3D_textures`, `X3D_texcoords`, `X3D_rendertextures` | Image, pixel and multiple textures, texture transforms and generated coordinates |
+| `X3D_lights` | Which shapes a light is for, and its colour and ambient intensity |
+| `X3D_bindable`, `X3D_background` | Binding a node, the camera for a viewpoint, and the sky, ground and images of a background |
+| `X3D_time` | Start, stop, loop, pause, restart and fields which can not change while active |
+| `X3D_readfields` | Every field of all 50 nodes is read from both encodings |
+| `X3D_readscene` | One scene in both encodings gives the same nodes, shared nodes, routes and header information |
+| `X3D_readerrors` | Messages for errors and for what is not supported, and the limits on size, depth and repeated use |
+| `X3D_readfiles` | Reading through `SoDB`, from an Inventor `File` node, and images next to a scene |
+| `X3D_scene` | Binding stacks, the camera which follows the viewpoint, global lights and the bound background |
 | `X3D_NoSymbolsWhenDisabled` | Only in Linux builds with X3D off: the shared library exports no X3D symbols |
 
-## Phase 0 results
+## Phase 1 results
 
 ### Test suite
 
@@ -66,19 +82,31 @@ The source is in `testsuite/x3d`.
 |---|---|---|---|---|---|
 | On | Off | 1,165 | 1,146 | 19 | 0 |
 | Off | Off | 1,135 | 1,116 | 19 | 0 |
-| On | On | 1,173 | 1,154 | 19 | 0 |
-| Off | On | 1,143 | 1,124 | 19 | 0 |
+| On | On | 1,194 | 1,175 | 19 | 0 |
+| Off | On | 1,164 | 1,145 | 19 | 0 |
 
 For comparison, `master` at `4aed145f7` passes 1,145 of 1,164 tests with VRML97 on, and 1,115 of 1,134 with it off.
 
-All four combinations compile with `COIN_STRICT_WARNINGS=ON`. The nine X3D tests also pass in the sanitizer build, with no errors or leaks reported.
+All four combinations compile with `COIN_STRICT_WARNINGS=ON`. The 30 X3D tests also pass in the sanitizer build, with no errors reported.
+
+### Conformance scenes
+
+317 scenes from the Web3D [conformance archive](https://www.web3d.org/x3d/content/examples/ConformanceNist/index.html) were read in the sanitizer build, each from its `.x3d` and `.x3dv` file. Both gave the same scene in all cases. This compares the encodings with each other. A sample of the scenes was also drawn and looked at.
+
+At most 12 scenes were taken from each folder. The folders for text, sound, movies, scripts, prototypes, and most sensors and grouping nodes of later phases were not used. Many of the scenes have some nodes which are not supported yet, and those are left out of both results.
+
+### Damaged files
+
+A separate program made random changes to X3D files, and then read, copied and traversed the result in the sanitizer build. It read 275,233 files, of which 90,051 were still valid enough to give a scene. There were no crashes, memory errors or leaks. An earlier run found a problem in `SoInput` which is also on `master`: a debug build stops if the first line of a file is an unknown header with a null byte. Such headers were left out of this run.
+
+The conformance scenes and these two programs are not part of the test suite.
 
 ### Exported symbols
 
 | VRML97 | `master` | X3D off | X3D on |
 |---|---|---|---|
-| On | 23,999 | 23,999, identical | 24,355, only additions |
-| Off | 21,918 | 21,918, identical | 22,274, only additions |
+| On | 23,999 | 23,999, identical | 25,767, only additions |
+| Off | 21,918 | 21,918, identical | 23,686, only additions |
 
 With X3D off, no X3D headers are installed.
 
@@ -110,4 +138,4 @@ These 19 tests fail on the test computer with and without the X3D work. The caus
 - **Windows and macOS:** not built or tested. CI has a Windows build for X3D without VRML97, but no macOS build with X3D on.
 - **Interactive viewers:** rendering was checked with Coin's off-screen renderer only.
 - **VRML97 comparison:** VRML97 is covered by the existing tests. A comparison of the same VRML files with and without X3D is planned.
-- **File reading and conformance scenes:** these start in Phase 1, with the `.x3dv` and `.x3d` readers.
+- **Nodes of later phases:** conformance scenes are only checked for the nodes which are supported now.
