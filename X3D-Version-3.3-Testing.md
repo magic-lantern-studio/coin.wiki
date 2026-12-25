@@ -1,6 +1,6 @@
-This page describes how X3D support in Coin is tested, and the results for **Phase 7, package 7d (geospatial nodes)**, commit `704bf5449` on branch `X3D-v3.3`. Results are from 25 December 2026, unless a section says otherwise.
+This page describes how X3D support in Coin is tested, and the results for **Phase 7, package 7e (NURBS)**, commit `c50f74c11` on branch `X3D-v3.3`. Results are from 25 December 2026, unless a section says otherwise.
 
-So far, 185 nodes can be used: those of the Immersive, CADInterchange and MedInterchange profiles, including GLSL shaders and volume rendering, and 53 of the remaining nodes of the Full profile, including cube maps, followers, pick sensors, layers, layouts and geospatial nodes. Files can be read and written in the XML (`.x3d`), Classic VRML (`.x3dv`) and compressed binary (`.x3db`) encodings, and Inventor and VRML97 scenes can be converted to X3D. The nodes of later phases are not supported yet. They are left out of the scene, with a warning.
+So far, 198 nodes can be used: those of the Immersive, CADInterchange and MedInterchange profiles, including GLSL shaders and volume rendering, and 66 of the remaining nodes of the Full profile, including cube maps, followers, pick sensors, layers, layouts, geospatial nodes and NURBS. Files can be read and written in the XML (`.x3d`), Classic VRML (`.x3dv`) and compressed binary (`.x3db`) encodings, and Inventor and VRML97 scenes can be converted to X3D. The nodes of later phases are not supported yet. They are left out of the scene, with a warning.
 
 > **Correction:** earlier versions of this page said that about two million damaged files were read in Phases 2 and 3 without a crash. Those results are withdrawn. The files were read from memory, where Coin did not recognize X3D because of a bug, so the X3D readers were not tested. The bug is fixed, and the test was repeated in Phases 4 to 7. See [Damaged files](#damaged-files). Earlier versions also counted two tests as passed which are skipped on the test computer, with and without the X3D work.
 
@@ -52,9 +52,9 @@ cmake --build build-x3d-san --target CoinX3DTest
 ctest --test-dir build-x3d-san -R '^X3D_' --output-on-failure
 ```
 
-With GCC 13, 48 of the 102 tests are reported as failed in this build, although their checks pass. They are most of the tests which draw or pick something. Before package 7d there were eight, as a cast was only reached by a few tests. The sanitizer reports the cast from `SoPath` to `SoFullPath` in `X3DPointer.cpp`, `X3DBrowser.cpp`, `X3DScene.cpp` and the test program, which is the usual way to get a full path in Open Inventor. Its message printer then leaks a few bytes, which is what makes the tests fail.
+With GCC 13, 12 of the 109 tests are reported as failed in this build because of a cast, although their checks pass. They are tests with pointing devices, viewpoint lists or layers. In package 7d there were 48, as every scene which was drawn reached this cast. The sanitizer reports the cast from `SoPath` to `SoFullPath` in `X3DPointer.cpp`, `X3DBrowser.cpp`, `X3DScene.cpp` and the test program, which is the usual way to get a full path in Open Inventor. Its message printer then leaks a few bytes, which is what makes the tests fail.
 
-`X3D_text`, `X3D_screentext`, `X3D_convertvrml` and `X3D_ecmascript` are also reported as failed on the test computer, because of memory which was allocated when Coin looked for a font with Fontconfig.
+`X3D_text`, `X3D_screentext`, `X3D_convert`, `X3D_convertvrml` and `X3D_ecmascript` are also reported as failed on the test computer, because of memory which was allocated when Coin looked for a font with Fontconfig.
 
 To run the tests without leak detection, put `ASAN_OPTIONS=detect_leaks=0` before the last command.
 
@@ -82,7 +82,7 @@ The source is in `testsuite/x3d`.
 | `X3D_lights` | Which shapes a light is for, and its colour and ambient intensity |
 | `X3D_bindable`, `X3D_background` | Binding a node, the camera for a viewpoint, and the sky, ground and images of a background |
 | `X3D_time` | Start, stop, loop, pause, restart and fields which can not change while active |
-| `X3D_readfields` | Every field of all 185 nodes is read from both encodings |
+| `X3D_readfields` | Every field of all 198 nodes is read from both encodings |
 | `X3D_readscene` | One scene in both encodings gives the same nodes, shared nodes, routes and header information |
 | `X3D_readerrors` | Messages for errors and for what is not supported, and the limits on size, depth, repeated use and prototypes |
 | `X3D_readfiles` | Reading through `SoDB`, from an Inventor `File` node, and images next to a scene |
@@ -143,6 +143,13 @@ The source is in `testsuite/x3d`.
 | `X3D_geogeometry` | `GeoCoordinate` in several shapes, picking, `GeoTouchSensor`, and heights, sides, textures and the curve of a `GeoElevationGrid` |
 | `X3D_geosensors` | `GeoPositionInterpolator`, `GeoProximitySensor`, and the other sensors near a geographic place |
 | `X3D_geolod` | Loading and removing files, missing and late files, a file which uses itself, `GeoMetadata`, and units |
+| `X3D_nurbscurve` | An exact circle, curves compared with the definition, tessellation, closed curves, and knots, weights and orders which are not valid |
+| `X3D_nurbssurface` | An exact sphere, surfaces with weights and edges compared with the definition, normals, closed surfaces, the visible side, limits, and geographic control points |
+| `X3D_nurbstexcoords` | Each kind of texture coordinates, and an image on a surface |
+| `X3D_nurbstrimming` | Area and border of surfaces with holes, islands and several parts, contours which are open or not allowed, and events |
+| `X3D_nurbssweeps` | Swept and swung tori, cylinders and a hemisphere, their front, and the same points as an `Extrusion` |
+| `X3D_nurbsset` | No gaps between surfaces with a common border, changes, and `tessellationScale` |
+| `X3D_nurbsinterpolators` | Places, directions and normals along curves and surfaces |
 | `X3D_convert` | Inventor scenes converted to X3D: shapes, materials, textures, lights, cameras, engines, and warnings for what is left out |
 | `X3D_convertvrml` | VRML97 scenes converted to X3D. Skipped with VRML97 off |
 | `X3D_ecmascript` | Only with scripting: the ECMAScript types and functions, errors in scripts, and the limits for endless loops, recursion and memory |
@@ -150,7 +157,7 @@ The source is in `testsuite/x3d`.
 
 ## Phase 7 results
 
-These are for package 7d. Parts which were not repeated say so.
+These are for package 7e. Parts which were not repeated say so.
 
 ### Test suite
 
@@ -158,17 +165,44 @@ These are for package 7d. Parts which were not repeated say so.
 |---|---|---|---|---|---|---|---|
 | On | Off | Off | 1,165 | 1,144 | 2 | 19 | 0 |
 | Off | Off | Off | 1,135 | 1,114 | 2 | 19 | 0 |
-| On | On | Off | 1,265 | 1,244 | 2 | 19 | 0 |
-| Off | On | Off | 1,235 | 1,213 | 3 | 19 | 0 |
-| On | On | On | 1,266 | 1,245 | 2 | 19 | 0 |
+| On | On | Off | 1,272 | 1,251 | 2 | 19 | 0 |
+| Off | On | Off | 1,242 | 1,221 | 3 | 18 | 0 |
+| On | On | On | 1,273 | 1,253 | 2 | 18 | 0 |
 
 These runs used the Intel graphics driver. All X3D tests were also run under Xvfb with Mesa's software renderer, llvmpipe, and pass.
 
-For comparison, `master` at `4aed145f7` passes 1,143 of 1,164 tests with VRML97 on, and 1,113 of 1,134 with it off, and skips 2, with the same driver. `AlphaTestGLX_float` fails there, but passes with the software renderer. `SceneTexture2BackgroundPbuffer` is skipped everywhere on the test computer, and `TextureSizeLimit_cap-keeps-proxy-2d` only with the Intel driver. `CcListDiagnosticContracts` has a time limit, and sometimes passes.
+For comparison, `master` at `4aed145f7` passes 1,143 of 1,164 tests with VRML97 on, and 1,113 of 1,134 with it off, and skips 2, with the same driver. `AlphaTestGLX_float` fails there, but passes with the software renderer. `SceneTexture2BackgroundPbuffer` is skipped everywhere on the test computer, and `TextureSizeLimit_cap-keeps-proxy-2d` only with the Intel driver. `CcListDiagnosticContracts` has a time limit, and sometimes passes, as in the two runs above with 18 failures.
 
-All five combinations compile without warnings from the X3D sources, and with `COIN_STRICT_WARNINGS=ON`. The checks of all 102 X3D tests also pass in the sanitizer build. The only reports are those described under [With memory checks](#with-memory-checks).
+All five combinations compile without warnings from the X3D sources, and with `COIN_STRICT_WARNINGS=ON`. The checks of all 109 X3D tests also pass in the sanitizer build. The only reports are those described under [With memory checks](#with-memory-checks).
+
+### NURBS
+
+The tests compare curves and surfaces with the definition of the basis functions, and with exact circles, spheres and tori.
+
+21 of the NURBS examples in the Web3D archive were drawn and looked at, and look as expected. For seven of them, only the `.x3d` file can be read, as the `.x3dv` file has a `trimmingContour` field inside of its own list. Those seven `.x3d` files were also written in the three encodings and read back, without a difference.
+
+Times for new triangles after a change of the control points:
+
+| Example | Surfaces | Triangles | Time |
+|---|---|---|---|
+| `AnimatedNurbsPatchSurfaceHead` | 1 | 22,680 | 5 ms |
+| `MobiusNurbs` | 3 | 22,680 | 6 ms |
+| `HurricaneLantern` | 9 | 119,862 | 27 ms |
+| `FredTheBunny` | 20 | 158,560 | 36 ms |
+| `StampX3dLetters`, trimmed | 76 | 30,244 | 35 ms |
+
+Some things differ from the specification, or are an interpretation:
+
+- A knot can be repeated as often as the order at the ends, as in most files. The specification allows one less.
+- The front of a `NurbsSweptSurface` with a closed cross section is its outside. The direction of the path does not matter, although the specification says it does.
+- The outermost trimming contour must be counterclockwise. If it is clockwise, it is a hole in the whole surface.
+- The profile of a `NurbsSwungSurface` keeps its size along the path.
+
+The tests found a problem in an earlier phase, which is fixed. If a node had been sent to `addChildren` or `removeChildren`, a later change of that node repeated the event, so it could be added or removed again.
 
 ### Geospatial nodes
+
+This was tested for package 7d.
 
 Conversions were compared with values from a separate calculation for five places, on three ellipsoids. They agree to within 0.02 mm.
 
@@ -352,6 +386,7 @@ A separate program made random changes to X3D files. It read each file in the sa
 
 | Made from | Files | Gave a scene |
 |---|---|---|
+| Package 7e: test scenes with its nodes, and those of earlier phases | 23,261 | 4,769 |
 | Package 7d: test scenes with its nodes, and those of earlier phases | 17,461 | 3,566 |
 | Package 7c: test scenes with its nodes, and those of earlier phases | 27,671 | 5,832 |
 | Package 7b: test scenes with its nodes, and those of earlier phases | 33,122 | 4,945 |
@@ -359,7 +394,7 @@ A separate program made random changes to X3D files. It read each file in the sa
 | Phase 6, part 1: test scenes with its nodes | about 32,000 | not recorded |
 | Phase 6, part 2: test scenes which also have volumes | 89,178 | 11,160 |
 
-These scenes were read and traversed, but shaders and volumes were not drawn. For package 7a, another program changed 8,644 scenes and a DDS file with a cube map, and drew the 1,527 which could be read, also without a crash or leak in X3D. For package 7c, 10,865 scenes were changed this way, and the 3,568 which could be read were drawn, and picking and mouse events were tried in them, with the same result. For package 7d, these were 11,629 scenes and 2,769 which could be read. About half of the files with volumes were read before the last corrections to volume rendering. In earlier phases, 70,133 files were read in Phase 5 and 106,697 in Phase 4, including binary files of the conformance archive.
+These scenes were read and traversed, but shaders and volumes were not drawn. For package 7a, another program changed 8,644 scenes and a DDS file with a cube map, and drew the 1,527 which could be read, also without a crash or leak in X3D. For package 7c, 10,865 scenes were changed this way, and the 3,568 which could be read were drawn, and picking and mouse events were tried in them, with the same result. For package 7d, these were 11,629 scenes and 2,769 which could be read, and for package 7e, 45,534 and 9,149. About half of the files with volumes were read before the last corrections to volume rendering. In earlier phases, 70,133 files were read in Phase 5 and 106,697 in Phase 4, including binary files of the conformance archive.
 
 In Phase 6, another program damaged DDS, DICOM, NRRD and .vol files, and 867,000 of them were read without a crash or leak.
 
@@ -373,10 +408,10 @@ The conformance scenes and these programs are not part of the test suite.
 
 | VRML97 | `master` | X3D off | X3D on |
 |---|---|---|---|
-| On | 23,999 | 23,999, identical | 30,893, only additions |
-| Off | 21,918 | 21,918, identical | 28,812, only additions |
+| On | 23,999 | 23,999, identical | 31,278, only additions |
+| Off | 21,918 | 21,918, identical | 29,197, only additions |
 
-With scripting, 30,939 symbols are exported with VRML97 on. None of them are from QuickJS-ng. With X3D off, no X3D headers are installed.
+With scripting, 31,324 symbols are exported with VRML97 on. None of them are from QuickJS-ng. With X3D off, no X3D headers are installed.
 
 ### Type table compared with the ISO text
 
@@ -411,6 +446,7 @@ These 19 tests fail on the test computer with and without the X3D work. The caus
 - **Shaders:** tested with one graphics driver only. Bounding boxes and picking do not follow vertices which a shader moves.
 - **Volumes:** tested with one graphics driver only. They are not drawn with the transparency type `SORTED_LAYERS_BLEND`, and are not sorted with transparent shapes which intersect them. The `phaseFunction` of `ShadedVolumeStyle` is not used.
 - **Cube maps:** tested with one graphics driver and the software renderer. The DDS files were made for the tests, and no scene of another author was tried.
+- **NURBS:** the number of triangles does not depend on the viewer, and swept surfaces have no caps.
 - **Geospatial nodes:** without a `GeoOrigin`, fields with single precision, such as `position_changed`, are only exact to about half a metre for places on the earth.
 - **Layers and layouts:** no scene of another author was tried. Accumulation antialiasing is not used for layers which are drawn separately.
 - **Pick sensors:** no scene of another author was tried. Curved shapes are picked as they are drawn, with flat facets.
