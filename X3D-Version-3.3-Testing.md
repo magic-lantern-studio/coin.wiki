@@ -1,12 +1,15 @@
-This page describes how X3D support in Coin is tested, and the results for **Phase 3 (Immersive profile)**, commit `a630b0081` on branch `X3D-v3.3`. Results are from 24 December 2026.
+This page describes how X3D support in Coin is tested, and the results for **Phase 4 (writing, binary files and conversion)**, commit `70dd62ae4` on branch `X3D-v3.3`. Results are from 24 December 2026.
 
-So far, 88 nodes can be used, and files can be read in the Classic VRML (`.x3dv`) and XML (`.x3d`) encodings. Phase 3 added text, extrusions, 2D shapes, `LOD`, `Billboard`, `Collision`, `Fog`, sound, movies, the Scene Access Interface (SAI) for C++, and `Script` nodes with ECMAScript. The nodes of later phases are not supported yet. They are left out of the scene, with a warning.
+So far, 88 nodes can be used: those of the Immersive profile. Files can be read and written in the XML (`.x3d`), Classic VRML (`.x3dv`) and compressed binary (`.x3db`) encodings, and Inventor and VRML97 scenes can be converted to X3D. The nodes of later phases are not supported yet. They are left out of the scene, with a warning.
+
+> **Correction:** earlier versions of this page said that about two million damaged files were read in Phases 2 and 3 without a crash. Those results are withdrawn. The files were read from memory, where Coin did not recognize X3D because of a bug, so the X3D readers were not tested. The bug is fixed, and the test was repeated in Phase 4. See [Damaged files](#damaged-files).
 
 ## Results at a glance
 
-- All X3D tests pass: 54, or 55 with scripting. The 54 pass with VRML97 on and off.
-- 601 conformance scenes were read from both encodings. 507 give the same scene. The other 94 differ because the two files of the scene are different.
-- 965,256 damaged files were read in Phase 3 without a crash or memory error.
+- All X3D tests pass: 58, or 59 with scripting. With VRML97 off, the one which converts VRML97 scenes is skipped.
+- 601 conformance scenes were written and read back in all three encodings. 1,788 of the 1,803 results are the same as the original.
+- All 500 binary files from the conformance archive, which were made by another X3D tool, were read correctly.
+- 106,697 damaged files were read without a crash, memory error or leak in X3D.
 - None of Coin's existing tests newly fail in any combination of the VRML97 and X3D options, or with scripting.
 - With X3D off, the library exports exactly the same symbols as `master`.
 - Only Linux has been tested. See [Not covered yet](#not-covered-yet).
@@ -47,7 +50,7 @@ ctest --test-dir build-x3d-san -R '^X3D_' --output-on-failure
 
 With GCC 13, `X3D_touch`, `X3D_drag`, `X3D_anchor`, `X3D_externalfiles` and `X3D_browser` are reported as failed in this build, although their checks pass. The sanitizer reports the cast from `SoPath` to `SoFullPath` in `X3DPointer.cpp` and `X3DBrowser.cpp`, which is the usual way to get a full path in Open Inventor. Its message printer then leaks a few bytes, which is what makes the tests fail.
 
-`X3D_text` and `X3D_ecmascript` are also reported as failed on the test computer, because of memory which was allocated when Coin looked for a font with Fontconfig.
+`X3D_text`, `X3D_convert`, `X3D_convertvrml` and `X3D_ecmascript` are also reported as failed on the test computer, because of memory which was allocated when Coin looked for a font with Fontconfig.
 
 To run the tests without leak detection, put `ASAN_OPTIONS=detect_leaks=0` before the last command.
 
@@ -96,28 +99,60 @@ The source is in `testsuite/x3d`.
 | `X3D_movie` | Frames from a decoder made for the test, forwards and backwards |
 | `X3D_script` | The order of calls to a script, its fields, other nodes, prototypes, copies, and scripts which remove themselves. Uses a script engine made for the test |
 | `X3D_browser` | The C++ SAI: loading, creating and replacing scenes, changing several fields at the same time, and what is supported |
+| `X3D_writescene` | Scenes written in each encoding and read back: nodes, names, routes, prototypes, scripts, imports and exports, and what can not be written |
+| `X3D_binary` | Binary files, the different forms other tools write, and errors for damaged and encrypted files |
+| `X3D_convert` | Inventor scenes converted to X3D: shapes, materials, textures, lights, cameras, engines, and warnings for what is left out |
+| `X3D_convertvrml` | VRML97 scenes converted to X3D. Skipped with VRML97 off |
 | `X3D_ecmascript` | Only with scripting: the ECMAScript types and functions, errors in scripts, and the limits for endless loops, recursion and memory |
 | `X3D_NoSymbolsWhenDisabled` | Only in Linux builds with X3D off: the shared library exports no X3D symbols |
 
-## Phase 3 results
+## Phase 4 results
 
 ### Test suite
 
-| VRML97 | X3D | Scripting | Tests | Passed | Failed on `master` too | New failures |
-|---|---|---|---|---|---|---|
-| On | Off | Off | 1,165 | 1,146 | 19 | 0 |
-| Off | Off | Off | 1,135 | 1,116 | 19 | 0 |
-| On | On | Off | 1,218 | 1,199 | 19 | 0 |
-| Off | On | Off | 1,188 | 1,169 | 19 | 0 |
-| On | On | On | 1,219 | 1,200 | 19 | 0 |
+| VRML97 | X3D | Scripting | Tests | Passed | Skipped | Failed on `master` too | New failures |
+|---|---|---|---|---|---|---|---|
+| On | Off | Off | 1,165 | 1,146 | 0 | 19 | 0 |
+| Off | Off | Off | 1,135 | 1,116 | 0 | 19 | 0 |
+| On | On | Off | 1,222 | 1,203 | 0 | 19 | 0 |
+| Off | On | Off | 1,192 | 1,172 | 1 | 19 | 0 |
+| On | On | On | 1,223 | 1,204 | 0 | 19 | 0 |
 
 For comparison, `master` at `4aed145f7` passes 1,145 of 1,164 tests with VRML97 on, and 1,115 of 1,134 with it off.
 
-All five combinations compile with `COIN_STRICT_WARNINGS=ON`. The checks of all 55 X3D tests also pass in the sanitizer build. The only reports are those described under [With memory checks](#with-memory-checks).
+All five combinations compile with `COIN_STRICT_WARNINGS=ON`. The checks of all 59 X3D tests also pass in the sanitizer build. The only reports are those described under [With memory checks](#with-memory-checks).
+
+### Writing and reading back
+
+The 601 conformance scenes described below were written in each encoding and read back, and the result was compared with the original: nodes, fields, names, routes, prototypes and header.
+
+| Results | Count | Reason |
+|---|---|---|
+| Same | 1,788 | |
+| Different | 9 | Three scenes declare X3D version 4.0, and 3.3 is written |
+| Different | 6 | One scene, which is in the list twice, uses an external prototype which can not be loaded |
+
+The archive also has 500 of these scenes as binary files. Each was read by Coin, and also decoded with a separate script. The two agree for all 500.
+
+### Conversion
+
+161 Inventor and VRML models, most of them from the Coin source tree, were converted. For 143, the converted scene has the same triangles, normals and colours. The other 18 differ, mostly because of 3D textures, `SoImage`, the complexity setting, or invalid indices in the models. The shape of 3D text was not compared.
+
+The VRML97 files of the conformance archive were converted, and compared node by node with the X3D version of the same scene in the archive.
+
+| Scenes | Count |
+|---|---|
+| Same | 401 |
+| Values are different | 179 |
+| Not compared, as Coin can not read the VRML97 file | 21 |
+
+Routes are the same in all scenes which were compared. The different values are mostly sensor descriptions and font styles which are missing in the VRML97 files.
+
+The triangles of the VRML97 scenes were also compared before and after conversion. They are the same for 378 of 534 files. X3D and VRML97 nodes can divide a surface or use a texture's colour differently, but the 156 differences were not all looked into.
 
 ### Conformance scenes
 
-601 scenes from the Web3D [conformance archive](https://www.web3d.org/x3d/content/examples/ConformanceNist/index.html) were read in the sanitizer build, each from its `.x3d` and `.x3dv` file. There were no memory errors. Each scene was then also run for a few frames.
+601 scenes from the Web3D [conformance archive](https://www.web3d.org/x3d/content/examples/ConformanceNist/index.html) were read, each from its `.x3d` and `.x3dv` file, and then run for a few frames. The results are the same as in Phase 3, when this was also done in the sanitizer build, without memory errors.
 
 | Scenes for | Read | Same from both encodings | Files are different |
 |---|---|---|---|
@@ -132,14 +167,14 @@ This compares the encodings with each other. A sample of the scenes for Phase 1,
 
 ### Damaged files
 
-A separate program made random changes to X3D files, and then read, copied and traversed the result in the sanitizer build, with a check for leaks. There were no crashes, memory errors or leaks in X3D.
+A separate program made random changes to X3D files. It read each file in the sanitizer build, traversed the scene and ran its scripts. About half of the scenes were also written and read back. There were no crashes, memory errors or leaks in X3D, and every scene which was written could be read back.
 
-| Files with | Files | Gave a scene |
+| Made from | Files | Gave a scene |
 |---|---|---|
-| The nodes of the first part of Phase 3 | 417,102 | 215,224 |
-| Scripts, which were also run | 548,154 | 114,325 |
+| Test scenes in XML, Classic VRML and binary | 51,237 | 14,475 |
+| Binary files of the conformance archive | 55,460 | 10,473 |
 
-The first row was run before scripting was added. In Phase 2, 1,003,627 files with prototypes, `Inline` and imports were read, with the same result.
+Earlier runs of this program in Phase 4 found two problems, which are fixed: an unknown field type in a prototype or script stopped debug builds, and names which were not valid UTF-8 were written as they were.
 
 The undefined-behaviour check reported a shift of a negative number in the string hash of Coin, `src/base/string.cpp`, which is also on `master`. A debug build also stops if the first line of a file is an unknown header with a null byte, which is a problem in `SoInput` on `master`. Such headers were left out.
 
@@ -149,10 +184,10 @@ The conformance scenes and these programs are not part of the test suite.
 
 | VRML97 | `master` | X3D off | X3D on |
 |---|---|---|---|
-| On | 23,999 | 23,999, identical | 27,479, only additions |
-| Off | 21,918 | 21,918, identical | 25,398, only additions |
+| On | 23,999 | 23,999, identical | 27,887, only additions |
+| Off | 21,918 | 21,918, identical | 25,806, only additions |
 
-With scripting, 27,526 symbols are exported with VRML97 on. None of them are from QuickJS-ng. With X3D off, no X3D headers are installed.
+With scripting, 27,934 symbols are exported with VRML97 on. None of them are from QuickJS-ng. With X3D off, no X3D headers are installed.
 
 ### Type table compared with the ISO text
 
@@ -186,4 +221,5 @@ These 19 tests fail on the test computer with and without the X3D work. The caus
 - **Movies and sound:** Coin has no video decoder, so the movies in the conformance scenes were not played. Sound was not listened to.
 - **Scripts:** the Java binding is planned for Phase 8. `importDocument` is not supported, and neither are the fields a script declares in Inventor format files.
 - **VRML97 comparison:** VRML97 is covered by the existing tests. A comparison of the same VRML files with and without X3D is planned.
+- **Conversion:** converted scenes were compared by their nodes and triangles, but not drawn and looked at. Files written by Coin have not been opened in another X3D browser.
 - **Nodes of later phases:** conformance scenes are only checked for the nodes which are supported now.
