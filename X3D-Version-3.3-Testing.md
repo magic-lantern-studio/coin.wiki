@@ -1,17 +1,17 @@
-This page describes how X3D support in Coin is tested, and the results for **Phase 6 (3D textures, clip planes and volume rendering)**, commit `246ae748a` on branch `X3D-v3.3`. Results are from 24 December 2026.
+This page describes how X3D support in Coin is tested, and the results for **Phase 7, package 7a (environment and interpolation)**, commit `70c4eb0a9` on branch `X3D-v3.3`. Results are from 24 and 25 December 2026.
 
-So far, 132 nodes can be used: those of the Immersive, CADInterchange and MedInterchange profiles, including GLSL shaders and volume rendering. Files can be read and written in the XML (`.x3d`), Classic VRML (`.x3dv`) and compressed binary (`.x3db`) encodings, and Inventor and VRML97 scenes can be converted to X3D. The nodes of later phases are not supported yet. They are left out of the scene, with a warning.
+So far, 147 nodes can be used: those of the Immersive, CADInterchange and MedInterchange profiles, including GLSL shaders and volume rendering, and the first 15 of the remaining nodes of the Full profile, including cube maps. Files can be read and written in the XML (`.x3d`), Classic VRML (`.x3dv`) and compressed binary (`.x3db`) encodings, and Inventor and VRML97 scenes can be converted to X3D. The nodes of later phases are not supported yet. They are left out of the scene, with a warning.
 
-> **Correction:** earlier versions of this page said that about two million damaged files were read in Phases 2 and 3 without a crash. Those results are withdrawn. The files were read from memory, where Coin did not recognize X3D because of a bug, so the X3D readers were not tested. The bug is fixed, and the test was repeated in Phases 4 to 6. See [Damaged files](#damaged-files). Earlier versions also counted two tests as passed which are skipped on the test computer, with and without the X3D work.
+> **Correction:** earlier versions of this page said that about two million damaged files were read in Phases 2 and 3 without a crash. Those results are withdrawn. The files were read from memory, where Coin did not recognize X3D because of a bug, so the X3D readers were not tested. The bug is fixed, and the test was repeated in Phases 4 to 7. See [Damaged files](#damaged-files). Earlier versions also counted two tests as passed which are skipped on the test computer, with and without the X3D work.
 
 ## Results at a glance
 
-- All X3D tests pass: 73, or 74 with scripting. With VRML97 off, the one which converts VRML97 scenes is skipped.
+- All X3D tests pass: 80, or 81 with scripting. With VRML97 off, the one which converts VRML97 scenes is skipped.
 - 601 conformance scenes were written and read back in all three encodings. 1,788 of the 1,803 results are the same as the original.
 - All 500 binary files from the conformance archive, which were made by another X3D tool, were read correctly.
 - 23 CAD scenes were drawn and looked at, and shaders were tried with 15 scenes made for another browser.
 - Volumes were compared with 12 of the 13 reference images of the specification. Most show the same structure, but brightness and density often differ. See [Volumes](#volumes).
-- About 121,000 damaged X3D files and 867,000 damaged volume files were read without a crash, memory error or leak in X3D.
+- 27,339 damaged X3D files were read in this phase, and about 121,000 X3D files and 867,000 volume files in Phase 6, without a crash, memory error or leak in X3D.
 - None of Coin's existing tests newly fail in any combination of the VRML97 and X3D options, or with scripting.
 - With X3D off, the library exports exactly the same symbols as `master`.
 - Only Linux has been tested. See [Not covered yet](#not-covered-yet).
@@ -37,6 +37,8 @@ Add `-DHAVE_VRML97=OFF` to test X3D without VRML97. `HAVE_X3D` is off by default
 To also run ECMAScript, and the test `X3D_ecmascript`, first [install QuickJS-ng](https://github.com/magic-lantern-studio/coin/wiki/Extensible-3D-(X3D)#scripting-with-quickjs-ng), and then add `-DHAVE_X3D_SCRIPTING=ON`.
 
 The tests which draw need an OpenGL context. Without one, they are reported as skipped, except `X3D_scene`, which only leaves out its drawing checks. On a computer with no display, run `ctest` under `xvfb-run`.
+
+This can also help on a computer with a display. On the test computer, a few pictures in thousands had colours of the desktop in them, in old and new tests, and the test then failed. This did not happen in 60 runs of one test under Xvfb.
 
 ### With memory checks
 
@@ -80,7 +82,7 @@ The source is in `testsuite/x3d`.
 | `X3D_lights` | Which shapes a light is for, and its colour and ambient intensity |
 | `X3D_bindable`, `X3D_background` | Binding a node, the camera for a viewpoint, and the sky, ground and images of a background |
 | `X3D_time` | Start, stop, loop, pause, restart and fields which can not change while active |
-| `X3D_readfields` | Every field of all 132 nodes is read from both encodings |
+| `X3D_readfields` | Every field of all 147 nodes is read from both encodings |
 | `X3D_readscene` | One scene in both encodings gives the same nodes, shared nodes, routes and header information |
 | `X3D_readerrors` | Messages for errors and for what is not supported, and the limits on size, depth, repeated use and prototypes |
 | `X3D_readfiles` | Reading through `SoDB`, from an Inventor `File` node, and images next to a scene |
@@ -117,28 +119,54 @@ The source is in `testsuite/x3d`.
 | `X3D_volumes` | Colours of small volumes: number of components, orientation, shapes inside, clip planes, fog, transparency types, two OpenGL contexts and picking |
 | `X3D_volumestyles` | Colours for each volume style, calculated by hand from the tables of the specification |
 | `X3D_volumesegments` | Segments with their own styles, and iso surfaces |
+| `X3D_splines` | The spline, 2D and rotation interpolators and `EaseInEaseOut`, with values calculated by hand |
+| `X3D_localfog` | Which shapes a local fog is for, its scale and type, and fog coordinates for surfaces and lines |
+| `X3D_twosidedmaterial` | Colours of the front and back, with light, transparency and solid shapes |
+| `X3D_texturebackground` | The six sides, several textures, transparency and changed images |
+| `X3D_transformsensor` | Events when an object enters, moves in, leaves or is removed from the box |
+| `X3D_cubemap` | The corners of all six sides from textures and DDS files, coordinates, errors, and cube maps in shaders |
+| `X3D_generatedcubemap` | What is in the generated images, when they are updated, and that sensors and the rest of the picture are not affected |
 | `X3D_convert` | Inventor scenes converted to X3D: shapes, materials, textures, lights, cameras, engines, and warnings for what is left out |
 | `X3D_convertvrml` | VRML97 scenes converted to X3D. Skipped with VRML97 off |
 | `X3D_ecmascript` | Only with scripting: the ECMAScript types and functions, errors in scripts, and the limits for endless loops, recursion and memory |
 | `X3D_NoSymbolsWhenDisabled` | Only in Linux builds with X3D off: the shared library exports no X3D symbols |
 
-## Phase 6 results
+## Phase 7 results
+
+These are for package 7a. Parts which were not repeated say so.
 
 ### Test suite
 
 | VRML97 | X3D | Scripting | Tests | Passed | Skipped | Failed on `master` too | New failures |
 |---|---|---|---|---|---|---|---|
-| On | Off | Off | 1,165 | 1,145 | 2 | 18 | 0 |
-| Off | Off | Off | 1,135 | 1,115 | 2 | 18 | 0 |
-| On | On | Off | 1,237 | 1,217 | 2 | 18 | 0 |
-| Off | On | Off | 1,207 | 1,185 | 3 | 19 | 0 |
-| On | On | On | 1,238 | 1,217 | 2 | 19 | 0 |
+| On | Off | Off | 1,165 | 1,146 | 1 | 18 | 0 |
+| Off | Off | Off | 1,135 | 1,116 | 1 | 18 | 0 |
+| On | On | Off | 1,244 | 1,226 | 1 | 17 | 0 |
+| Off | On | Off | 1,214 | 1,194 | 2 | 18 | 0 |
+| On | On | On | 1,245 | 1,226 | 1 | 18 | 0 |
 
-For comparison, `master` at `4aed145f7` passes 1,143 of 1,164 tests with VRML97 on, and 1,113 of 1,134 with it off, and skips 2. `SceneTexture2BackgroundPbuffer` and `TextureSizeLimit_cap-keeps-proxy-2d` are skipped everywhere on the test computer. `CcListDiagnosticContracts` has a time limit, and passed in three of these five runs.
+These runs were under Xvfb with Mesa's software renderer, llvmpipe. The new tests were also run with the Intel graphics driver, and pass.
 
-All five combinations compile without warnings from the X3D sources, and with `COIN_STRICT_WARNINGS=ON`. The checks of all 74 X3D tests also pass in the sanitizer build. The only reports are those described under [With memory checks](#with-memory-checks).
+For comparison, `master` at `4aed145f7` passes 1,143 of 1,164 tests with VRML97 on, and 1,113 of 1,134 with it off, and skips 2, with the Intel driver. `AlphaTestGLX_float` fails there, but passes with the software renderer. `SceneTexture2BackgroundPbuffer` is skipped everywhere on the test computer, and `TextureSizeLimit_cap-keeps-proxy-2d` only with the Intel driver. `CcListDiagnosticContracts` has a time limit, and passed in one of these five runs.
+
+All five combinations compile without warnings from the X3D sources, and with `COIN_STRICT_WARNINGS=ON`. The checks of all 81 X3D tests also pass in the sanitizer build. The only reports are those described under [With memory checks](#with-memory-checks).
+
+### Cube maps
+
+A small scene with a reflecting sphere was drawn with 300 x 300 pixels and the Intel driver. With a generated cube map of 256 x 256 pixels for each side:
+
+| Updates | Time for one frame |
+|---|---|
+| In each frame (`ALWAYS`) | about 8 ms |
+| None | 0.5 ms |
+
+The specification gives the sides of a generated cube map the orientation of the shape, but the coordinates for reflections that of the viewer. So the reflection is only correct if both have the same orientation.
+
+The tests found three problems, which are fixed: memory was overwritten when an application had changed how OpenGL returns pixels, a shape was drawn wrongly once Coin started to cache the scene, and `VisibilitySensor`, from an earlier phase, was active for things behind the viewer of an `OrthoViewpoint`.
 
 ### Volumes
+
+This was tested in Phase 6.
 
 The example scenes and data of the Web3D archive were drawn, and compared by eye with the reference images of the specification.
 
@@ -218,13 +246,13 @@ The triangles of the VRML97 scenes were also compared before and after conversio
 
 - Some surfaces are divided along another diagonal, or in another order.
 - Coin's VRML97 nodes differ from the standard, for example in the order of a `TextureTransform`, the emissive colour of lines, and trying only the first URL of an `Inline`.
-- Some texture images were missing in the test data. With them, 121 files differ, which has not changed in Phase 6.
+- Some texture images were missing in the test data. With them, 121 files differ, which has not changed since.
 
-All 534 files were also drawn before and after conversion. The pictures were different for 250, and each of these was looked at. This showed one problem in X3D, which is fixed: the background was drawn again for each transparent object.
+In Phase 5, all 534 files were also drawn before and after conversion. The pictures were different for 250, and each of these was looked at. This showed one problem in X3D, which is fixed: the background was drawn again for each transparent object.
 
 ### Conformance scenes
 
-601 scenes from the Web3D [conformance archive](https://www.web3d.org/x3d/content/examples/ConformanceNist/index.html) were read, each from its `.x3d` and `.x3dv` file, and then run for a few frames. The results are the same as in Phases 3 to 5. In Phase 3, this was also done in the sanitizer build, without memory errors.
+601 scenes from the Web3D [conformance archive](https://www.web3d.org/x3d/content/examples/ConformanceNist/index.html) were read, each from its `.x3d` and `.x3dv` file, and then run for a few frames. The results are the same as in Phases 3 to 6. In Phase 3, this was also done in the sanitizer build, without memory errors.
 
 | Scenes for | Read | Same from both encodings | Files are different |
 |---|---|---|---|
@@ -243,12 +271,13 @@ A separate program made random changes to X3D files. It read each file in the sa
 
 | Made from | Files | Gave a scene |
 |---|---|---|
-| Test scenes with the nodes of Phase 6, part 1 | about 32,000 | not recorded |
-| Test scenes which also have volumes | 89,178 | 11,160 |
+| Package 7a: test scenes with its nodes and those of Phase 6 | 27,339 | 3,309 |
+| Phase 6, part 1: test scenes with its nodes | about 32,000 | not recorded |
+| Phase 6, part 2: test scenes which also have volumes | 89,178 | 11,160 |
 
-The test scenes were read and traversed, but shaders and volumes were not drawn. About half of the files with volumes were read before the last corrections to volume rendering. In earlier phases, 70,133 files were read in Phase 5 and 106,697 in Phase 4, including binary files of the conformance archive.
+These scenes were read and traversed, but shaders and volumes were not drawn. For package 7a, another program changed 8,644 scenes and a DDS file with a cube map, and drew the 1,527 which could be read, also without a crash or leak in X3D. About half of the files with volumes were read before the last corrections to volume rendering. In earlier phases, 70,133 files were read in Phase 5 and 106,697 in Phase 4, including binary files of the conformance archive.
 
-Another program damaged DDS, DICOM, NRRD and .vol files, and 867,000 of them were read without a crash or leak.
+In Phase 6, another program damaged DDS, DICOM, NRRD and .vol files, and 867,000 of them were read without a crash or leak.
 
 Earlier runs of this program in Phase 4 found two problems, which are fixed: an unknown field type in a prototype or script stopped debug builds, and names which were not valid UTF-8 were written as they were.
 
@@ -260,10 +289,10 @@ The conformance scenes and these programs are not part of the test suite.
 
 | VRML97 | `master` | X3D off | X3D on |
 |---|---|---|---|
-| On | 23,999 | 23,999, identical | 29,116, only additions |
-| Off | 21,918 | 21,918, identical | 27,035, only additions |
+| On | 23,999 | 23,999, identical | 29,497, only additions |
+| Off | 21,918 | 21,918, identical | 27,416, only additions |
 
-With scripting, 29,163 symbols are exported with VRML97 on. None of them are from QuickJS-ng. With X3D off, no X3D headers are installed.
+With scripting, 29,544 symbols are exported with VRML97 on. None of them are from QuickJS-ng. With X3D off, no X3D headers are installed.
 
 ### Type table compared with the ISO text
 
@@ -279,7 +308,7 @@ These 19 tests fail on the test computer with and without the X3D work. The caus
 | `ShadowNegativeSpotGLX_` `low`, `medium`, `high`, `boundaries` | 4 | Crash |
 | `ShadowClippingGLX_` `directional-normal`, `directional-custom`, `spot-normal`, `spot-custom` | 4 | Crash |
 | `ShadowNestedStyleGLX_` `directional-normal`, `directional-custom`, `spot-normal`, `spot-custom` | 4 | Crash |
-| `AlphaTestGLX_float` | 1 | Fails |
+| `AlphaTestGLX_float` | 1 | Fails with the Intel driver |
 | `CcListDiagnosticContracts` | 1 | Fails when one of its checks times out |
 
 ## Test computer
@@ -287,6 +316,7 @@ These 19 tests fail on the test computer with and without the X3D work. The caus
 - Ubuntu 24.04.4, GCC 13.3.0, CMake 4.4.2, Ninja 1.11.1
 - QuickJS-ng 0.19.0, for scripting
 - Intel HD Graphics 630, Mesa 25.2.8, OpenGL 4.6 compatibility profile
+- Under Xvfb: Mesa 25.2.8 llvmpipe, OpenGL 4.5 compatibility profile
 
 ## Not covered yet
 
@@ -296,6 +326,7 @@ These 19 tests fail on the test computer with and without the X3D work. The caus
 - **Appearance of newer scenes:** the conformance scenes for Phase 2, and those for sound, movies and scripts, were not looked at.
 - **Shaders:** tested with one graphics driver only. Bounding boxes and picking do not follow vertices which a shader moves.
 - **Volumes:** tested with one graphics driver only. They are not drawn with the transparency type `SORTED_LAYERS_BLEND`, and are not sorted with transparent shapes which intersect them. The `phaseFunction` of `ShadedVolumeStyle` is not used.
+- **Cube maps:** tested with one graphics driver and the software renderer. The DDS files were made for the tests, and no scene of another author was tried.
 - **Movies and sound:** Coin has no video decoder, so the movies in the conformance scenes were not played. Sound was not listened to.
 - **Scripts:** the Java binding is planned for Phase 8. `importDocument` is not supported, and neither are the fields a script declares in Inventor format files.
 - **VRML97 comparison:** VRML97 is covered by the existing tests. A comparison of the same VRML files with and without X3D is planned.
