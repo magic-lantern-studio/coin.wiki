@@ -1,17 +1,17 @@
-This page describes how X3D support in Coin is tested, and the results for **Phase 7, package 7e (NURBS)**, commit `c50f74c11` on branch `X3D-v3.3`. Results are from 25 December 2026, unless a section says otherwise.
+This page describes how X3D support in Coin is tested, and the results for **Phase 7, package 7f (humanoid animation and particles)**, commit `d3d252966` on branch `X3D-v3.3`. Results are from 25 December 2026, unless a section says otherwise.
 
-So far, 198 nodes can be used: those of the Immersive, CADInterchange and MedInterchange profiles, including GLSL shaders and volume rendering, and 66 of the remaining nodes of the Full profile, including cube maps, followers, pick sensors, layers, layouts, geospatial nodes and NURBS. Files can be read and written in the XML (`.x3d`), Classic VRML (`.x3dv`) and compressed binary (`.x3db`) encodings, and Inventor and VRML97 scenes can be converted to X3D. The nodes of later phases are not supported yet. They are left out of the scene, with a warning.
+So far, 213 nodes can be used: those of the Immersive, CADInterchange and MedInterchange profiles, including GLSL shaders and volume rendering, and 81 of the remaining nodes of the Full profile, including cube maps, followers, pick sensors, layers, layouts, geospatial nodes, NURBS, humanoid animation and particles. Files can be read and written in the XML (`.x3d`), Classic VRML (`.x3dv`) and compressed binary (`.x3db`) encodings, and Inventor and VRML97 scenes can be converted to X3D. The nodes of later phases are not supported yet. They are left out of the scene, with a warning.
 
 > **Correction:** earlier versions of this page said that about two million damaged files were read in Phases 2 and 3 without a crash. Those results are withdrawn. The files were read from memory, where Coin did not recognize X3D because of a bug, so the X3D readers were not tested. The bug is fixed, and the test was repeated in Phases 4 to 7. See [Damaged files](#damaged-files). Earlier versions also counted two tests as passed which are skipped on the test computer, with and without the X3D work.
 
 ## Results at a glance
 
-- All X3D tests pass: 101, or 102 with scripting. With VRML97 off, the one which converts VRML97 scenes is skipped.
+- All X3D tests pass: 115, or 116 with scripting. With VRML97 off, the one which converts VRML97 scenes is skipped.
 - 601 conformance scenes were written and read back in all three encodings. 1,788 of the 1,803 results are the same as the original.
 - All 500 binary files from the conformance archive, which were made by another X3D tool, were read correctly.
 - 23 CAD scenes were drawn and looked at, and shaders were tried with 15 scenes made for another browser.
 - Volumes were compared with 12 of the 13 reference images of the specification. Most show the same structure, but brightness and density often differ. See [Volumes](#volumes).
-- 105,593 damaged X3D files were read in this phase so far, and about 121,000 X3D files and 867,000 volume files in Phase 6, without a crash, memory error or leak in X3D.
+- 160,622 damaged X3D files were read in this phase so far, and about 121,000 X3D files and 867,000 volume files in Phase 6, without a crash, memory error or leak in X3D.
 - None of Coin's existing tests newly fail in any combination of the VRML97 and X3D options, or with scripting.
 - With X3D off, the library exports exactly the same symbols as `master`.
 - Only Linux has been tested. See [Not covered yet](#not-covered-yet).
@@ -52,7 +52,7 @@ cmake --build build-x3d-san --target CoinX3DTest
 ctest --test-dir build-x3d-san -R '^X3D_' --output-on-failure
 ```
 
-With GCC 13, 12 of the 109 tests are reported as failed in this build because of a cast, although their checks pass. They are tests with pointing devices, viewpoint lists or layers. In package 7d there were 48, as every scene which was drawn reached this cast. The sanitizer reports the cast from `SoPath` to `SoFullPath` in `X3DPointer.cpp`, `X3DBrowser.cpp`, `X3DScene.cpp` and the test program, which is the usual way to get a full path in Open Inventor. Its message printer then leaks a few bytes, which is what makes the tests fail.
+With GCC 13, 12 of the 116 tests are reported as failed in this build because of a cast, although their checks pass. They are tests with pointing devices, viewpoint lists or layers. In package 7d there were 48, as every scene which was drawn reached this cast. The sanitizer reports the cast from `SoPath` to `SoFullPath` in `X3DPointer.cpp`, `X3DBrowser.cpp`, `X3DScene.cpp` and the test program, which is the usual way to get a full path in Open Inventor. Its message printer then leaks a few bytes, which is what makes the tests fail.
 
 `X3D_text`, `X3D_screentext`, `X3D_convert`, `X3D_convertvrml` and `X3D_ecmascript` are also reported as failed on the test computer, because of memory which was allocated when Coin looked for a font with Fontconfig.
 
@@ -82,7 +82,7 @@ The source is in `testsuite/x3d`.
 | `X3D_lights` | Which shapes a light is for, and its colour and ambient intensity |
 | `X3D_bindable`, `X3D_background` | Binding a node, the camera for a viewpoint, and the sky, ground and images of a background |
 | `X3D_time` | Start, stop, loop, pause, restart and fields which can not change while active |
-| `X3D_readfields` | Every field of all 198 nodes is read from both encodings |
+| `X3D_readfields` | Every field of all 213 nodes is read from both encodings |
 | `X3D_readscene` | One scene in both encodings gives the same nodes, shared nodes, routes and header information |
 | `X3D_readerrors` | Messages for errors and for what is not supported, and the limits on size, depth, repeated use and prototypes |
 | `X3D_readfiles` | Reading through `SoDB`, from an Inventor `File` node, and images next to a scene |
@@ -150,6 +150,13 @@ The source is in `testsuite/x3d`.
 | `X3D_nurbssweeps` | Swept and swung tori, cylinders and a hemisphere, their front, and the same points as an `Extrusion` |
 | `X3D_nurbsset` | No gaps between surfaces with a common border, changes, and `tessellationScale` |
 | `X3D_nurbsinterpolators` | Places, directions and normals along curves and surfaces |
+| `X3D_hanimskeleton` | Joints, segments, sites and viewpoints of a humanoid, their transforms, and changes |
+| `X3D_hanimskin` | Points and normals of a skin which follow the joints, and shapes which use the same coordinates |
+| `X3D_hanimdisplacers` | Displacers of segments and joints |
+| `X3D_particleemitters` | Where each emitter creates particles, their direction, speed and number |
+| `X3D_particlephysics` | Forces, wind, and surfaces which particles hit |
+| `X3D_particledrawing` | Each type of geometry, colours and texture coordinates by age, transparency, bounding boxes and picking |
+| `X3D_particleevents` | Starting, stopping, `createParticles` and `isActive` |
 | `X3D_convert` | Inventor scenes converted to X3D: shapes, materials, textures, lights, cameras, engines, and warnings for what is left out |
 | `X3D_convertvrml` | VRML97 scenes converted to X3D. Skipped with VRML97 off |
 | `X3D_ecmascript` | Only with scripting: the ECMAScript types and functions, errors in scripts, and the limits for endless loops, recursion and memory |
@@ -157,7 +164,7 @@ The source is in `testsuite/x3d`.
 
 ## Phase 7 results
 
-These are for package 7e. Parts which were not repeated say so.
+These are for package 7f. Parts which were not repeated say so.
 
 ### Test suite
 
@@ -165,17 +172,60 @@ These are for package 7e. Parts which were not repeated say so.
 |---|---|---|---|---|---|---|---|
 | On | Off | Off | 1,165 | 1,144 | 2 | 19 | 0 |
 | Off | Off | Off | 1,135 | 1,114 | 2 | 19 | 0 |
-| On | On | Off | 1,272 | 1,251 | 2 | 19 | 0 |
-| Off | On | Off | 1,242 | 1,221 | 3 | 18 | 0 |
-| On | On | On | 1,273 | 1,253 | 2 | 18 | 0 |
+| On | On | Off | 1,279 | 1,258 | 2 | 19 | 0 |
+| Off | On | Off | 1,249 | 1,227 | 3 | 19 | 0 |
+| On | On | On | 1,280 | 1,260 | 2 | 18 | 0 |
 
 These runs used the Intel graphics driver. All X3D tests were also run under Xvfb with Mesa's software renderer, llvmpipe, and pass.
 
-For comparison, `master` at `4aed145f7` passes 1,143 of 1,164 tests with VRML97 on, and 1,113 of 1,134 with it off, and skips 2, with the same driver. `AlphaTestGLX_float` fails there, but passes with the software renderer. `SceneTexture2BackgroundPbuffer` is skipped everywhere on the test computer, and `TextureSizeLimit_cap-keeps-proxy-2d` only with the Intel driver. `CcListDiagnosticContracts` has a time limit, and sometimes passes, as in the two runs above with 18 failures.
+For comparison, `master` at `4aed145f7` passes 1,143 of 1,164 tests with VRML97 on, and 1,113 of 1,134 with it off, and skips 2, with the same driver. `AlphaTestGLX_float` fails there, but passes with the software renderer. `SceneTexture2BackgroundPbuffer` is skipped everywhere on the test computer, and `TextureSizeLimit_cap-keeps-proxy-2d` only with the Intel driver. `CcListDiagnosticContracts` has a time limit, and sometimes passes, as in the run above with 18 failures.
 
-All five combinations compile without warnings from the X3D sources, and with `COIN_STRICT_WARNINGS=ON`. The checks of all 109 X3D tests also pass in the sanitizer build. The only reports are those described under [With memory checks](#with-memory-checks).
+All five combinations compile without warnings from the X3D sources, and with `COIN_STRICT_WARNINGS=ON`. The checks of all 116 X3D tests also pass in the sanitizer build. The only reports are those described under [With memory checks](#with-memory-checks).
+
+`X3D_clipplanes` fails now and then when many tests run at the same time, about once in 100 runs, and passes when it is repeated. This also happened before the last change in this package. The cause is not known.
+
+### Humanoid animation
+
+21 example figures were drawn and looked at, six of them at several times, and look as expected.
+
+| Example | Time for one update | Time to draw |
+|---|---|---|
+| `JinLOA4Animated`, with 292 joints | 10 ms | 4 ms |
+| `JoeKickAnimation` | 1 ms | 1 ms |
+
+The first of these took about 110 ms for an update before a problem in an earlier phase was fixed. A grouping node checked all of its children again whenever something in one of them changed.
+
+Some things are an interpretation, or are left to the application:
+
+- The fields of the skin's coordinates and normals do not change. All shapes which use the same nodes get the new values.
+- The limits and stiffness of joints, and the mass of segments, are only information.
+- The nodes in `joints`, `segments` and `sites` are not drawn because of these fields.
+
+### Particles
+
+18 example scenes were drawn and looked at, and look as expected. The fire of one is white, because its image was not available.
+
+Times on the test computer, at 400 × 400 pixels:
+
+| Particles | Time for one update | Time to draw |
+|---|---|---|
+| 10,000 quads | 0.2 ms | 2.7 ms |
+| 10,000 sprites, with a force and wind | 0.2 ms | 1.0 ms |
+| 10,000 points which can hit a sphere | 3.9 ms | 1.1 ms |
+| 1,000 boxes | less than 0.1 ms | 2.7 ms |
+
+Some things differ from the specification, or are an interpretation:
+
+- A system has at most 100,000 particles.
+- `geometryType` decides what is drawn. One sentence of the specification says that `geometry` has preference.
+- Particles keep their energy when they hit a surface, and their size is ignored.
+- There is no effect of forces if the mass is 0.
+- `coordIndex` of `SurfaceEmitter` and `internal` of `VolumeEmitter` are not used. A `VolumeEmitter` whose surface is not closed creates no particles.
+- Lines, points and sprites can not be picked, as in the specification.
 
 ### NURBS
+
+This was tested for package 7e.
 
 The tests compare curves and surfaces with the definition of the basis functions, and with exact circles, spheres and tori.
 
@@ -386,6 +436,7 @@ A separate program made random changes to X3D files. It read each file in the sa
 
 | Made from | Files | Gave a scene |
 |---|---|---|
+| Package 7f: test scenes with its nodes, and those of earlier phases | 31,768 | 6,305 |
 | Package 7e: test scenes with its nodes, and those of earlier phases | 23,261 | 4,769 |
 | Package 7d: test scenes with its nodes, and those of earlier phases | 17,461 | 3,566 |
 | Package 7c: test scenes with its nodes, and those of earlier phases | 27,671 | 5,832 |
@@ -394,7 +445,7 @@ A separate program made random changes to X3D files. It read each file in the sa
 | Phase 6, part 1: test scenes with its nodes | about 32,000 | not recorded |
 | Phase 6, part 2: test scenes which also have volumes | 89,178 | 11,160 |
 
-These scenes were read and traversed, but shaders and volumes were not drawn. For package 7a, another program changed 8,644 scenes and a DDS file with a cube map, and drew the 1,527 which could be read, also without a crash or leak in X3D. For package 7c, 10,865 scenes were changed this way, and the 3,568 which could be read were drawn, and picking and mouse events were tried in them, with the same result. For package 7d, these were 11,629 scenes and 2,769 which could be read, and for package 7e, 45,534 and 9,149. About half of the files with volumes were read before the last corrections to volume rendering. In earlier phases, 70,133 files were read in Phase 5 and 106,697 in Phase 4, including binary files of the conformance archive.
+These scenes were read and traversed, but shaders and volumes were not drawn. For package 7a, another program changed 8,644 scenes and a DDS file with a cube map, and drew the 1,527 which could be read, also without a crash or leak in X3D. For package 7c, 10,865 scenes were changed this way, and the 3,568 which could be read were drawn, and picking and mouse events were tried in them, with the same result. For package 7d, these were 11,629 scenes and 2,769 which could be read, for package 7e, 45,534 and 9,149, and for package 7f, 26,765 and 6,487, with a clock which moved. About half of the files with volumes were read before the last corrections to volume rendering. In earlier phases, 70,133 files were read in Phase 5 and 106,697 in Phase 4, including binary files of the conformance archive.
 
 In Phase 6, another program damaged DDS, DICOM, NRRD and .vol files, and 867,000 of them were read without a crash or leak.
 
@@ -408,10 +459,10 @@ The conformance scenes and these programs are not part of the test suite.
 
 | VRML97 | `master` | X3D off | X3D on |
 |---|---|---|---|
-| On | 23,999 | 23,999, identical | 31,278, only additions |
-| Off | 21,918 | 21,918, identical | 29,197, only additions |
+| On | 23,999 | 23,999, identical | 31,761, only additions |
+| Off | 21,918 | 21,918, identical | 29,680, only additions |
 
-With scripting, 31,324 symbols are exported with VRML97 on. None of them are from QuickJS-ng. With X3D off, no X3D headers are installed.
+With scripting, 31,807 symbols are exported with VRML97 on. None of them are from QuickJS-ng. With X3D off, no X3D headers are installed.
 
 ### Type table compared with the ISO text
 
@@ -446,6 +497,7 @@ These 19 tests fail on the test computer with and without the X3D work. The caus
 - **Shaders:** tested with one graphics driver only. Bounding boxes and picking do not follow vertices which a shader moves.
 - **Volumes:** tested with one graphics driver only. They are not drawn with the transparency type `SORTED_LAYERS_BLEND`, and are not sorted with transparent shapes which intersect them. The `phaseFunction` of `ShadedVolumeStyle` is not used.
 - **Cube maps:** tested with one graphics driver and the software renderer. The DDS files were made for the tests, and no scene of another author was tried.
+- **Humanoid animation and particles:** tested with one graphics driver and the software renderer. Joint limits are not applied.
 - **NURBS:** the number of triangles does not depend on the viewer, and swept surfaces have no caps.
 - **Geospatial nodes:** without a `GeoOrigin`, fields with single precision, such as `position_changed`, are only exact to about half a metre for places on the earth.
 - **Layers and layouts:** no scene of another author was tried. Accumulation antialiasing is not used for layers which are drawn separately.
