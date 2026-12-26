@@ -11,6 +11,8 @@ This page provides information on the Coin support for X3D.
   * [Download the Source](#download-the-source)
   * [Build Options](#build-options)
   * [Scripting with QuickJS-ng](#scripting-with-quickjs-ng)
+  * [Rigid Body Physics with ODE](#rigid-body-physics-with-ode)
+  * [Distributed Simulation](#distributed-simulation)
   * [Linux Build Instructions](#linux-build-instructions)
     * [Create and Build Source](#create-and-build-source)
   * [Windows 11 Build Instructions](#windows-11-build-instructions)
@@ -63,7 +65,7 @@ X3D support is a work-in-progress and has not yet been released for general cons
 * [X3D](https://github.com/magic-lantern-studio/coin/tree/X3D) is the earlier implementation, based on V3.0 of the specification.
 
 >[!Note]
-> The build instructions on this page are for the **X3D-v3.3** branch. Phases 0 to 6 and the first seven parts of Phase 7 are in place: the 132 nodes needed for the Interchange, Interactive, Immersive, CADInterchange and MedInterchange profiles, 95 more nodes of the Full profile, including cube maps, followers, pick sensors, layers, layouts, geospatial nodes, NURBS, humanoid animation, particles and rigid body physics, GLSL shaders, volume rendering, prototypes, the Scene Access Interface (SAI) for C++, and ECMAScript in _Script_ nodes. X3D files can be read and written in the XML (_.x3d_), Classic VRML (_.x3dv_) and compressed binary (_.x3db_) encodings, and Inventor and VRML97 scenes can be converted to X3D. For movies, the application has to supply a video decoder. Java, encrypted or signed binary files, and the nodes of later phases are not supported yet.
+> The build instructions on this page are for the **X3D-v3.3** branch. Phases 0 to 7 are in place, with all 233 nodes of X3D 3.3: the 132 nodes needed for the Interchange, Interactive, Immersive, CADInterchange and MedInterchange profiles, the other 101 nodes of the Full profile, including cube maps, followers, pick sensors, layers, layouts, geospatial nodes, NURBS, humanoid animation, particles, rigid body physics and distributed simulation, GLSL shaders, volume rendering, prototypes, the Scene Access Interface (SAI) for C++, and ECMAScript in _Script_ nodes. X3D files can be read and written in the XML (_.x3d_), Classic VRML (_.x3dv_) and compressed binary (_.x3db_) encodings, and Inventor and VRML97 scenes can be converted to X3D. For movies, the application has to supply a video decoder. Java, and encrypted or signed binary files, are not supported yet.
 
 ## Testing
 
@@ -88,6 +90,7 @@ The source tree will be cloned into the _coin_ directory. Also, the branch will 
 | **HAVE_X3D** | OFF | Set to ON to include X3D support. |
 | **HAVE_X3D_SCRIPTING** | OFF | Set to ON to run ECMAScript in X3D scenes. Needs **HAVE_X3D** and [QuickJS-ng](#scripting-with-quickjs-ng). |
 | **HAVE_X3D_PHYSICS** | OFF | Set to ON to simulate rigid bodies in X3D scenes. Needs **HAVE_X3D** and [ODE](#rigid-body-physics-with-ode). |
+| **HAVE_X3D_DIS** | OFF | Set to ON to send and receive messages of [distributed simulations](#distributed-simulation) in X3D scenes. Needs **HAVE_X3D**, and uses the network. |
 | **HAVE_VRML97** | ON | X3D does not depend on VRML97. Add **-DHAVE_VRML97=OFF** to build X3D without it. |
 | **COIN_BUILD_TESTS** | ON | Builds the test suite. Add **-DCOIN_BUILD_TESTS=OFF** for a faster build without the tests. |
 
@@ -119,6 +122,21 @@ sudo apt install libode-dev
 Then add **-DHAVE_X3D_PHYSICS=ON** to the _cmake_ command which creates the Coin build directory. If ODE is installed in another place, also add **-DCMAKE_PREFIX_PATH=** with that directory.
 
 ODE is not part of Coin. It can be used under a BSD license, which requires that its copyright notice is included with programs which are distributed with it.
+
+## Distributed Simulation
+
+The nodes for distributed interactive simulation (DIS, IEEE 1278) use the network only with **HAVE_X3D_DIS**. No other library is needed. Without this option, they can be read, drawn and written. It has only been tested on Linux.
+
+By default, scenes can only exchange messages with programs on the same computer. An application which wants to allow other addresses, such as multicast groups, has to set a function with _SoX3DDB::setNetworkCallback()_:
+
+`````
+static SbBool allowNetwork(const SbString & address, int port, SbBool writing, void * closure)
+{
+  return address == "239.1.2.3" && port == 62040;
+}
+
+SoX3DDB::setNetworkCallback(allowNetwork, NULL);
+`````
 
 ## Linux Build Instructions
 
