@@ -63,7 +63,7 @@ X3D support is a work-in-progress and has not yet been released for general cons
 * [X3D](https://github.com/magic-lantern-studio/coin/tree/X3D) is the earlier implementation, based on V3.0 of the specification.
 
 >[!Note]
-> The build instructions on this page are for the **X3D-v3.3** branch. Phases 0 to 6 and the first six parts of Phase 7 are in place: the 132 nodes needed for the Interchange, Interactive, Immersive, CADInterchange and MedInterchange profiles, 81 more nodes of the Full profile, including cube maps, followers, pick sensors, layers, layouts, geospatial nodes, NURBS, humanoid animation and particles, GLSL shaders, volume rendering, prototypes, the Scene Access Interface (SAI) for C++, and ECMAScript in _Script_ nodes. X3D files can be read and written in the XML (_.x3d_), Classic VRML (_.x3dv_) and compressed binary (_.x3db_) encodings, and Inventor and VRML97 scenes can be converted to X3D. For movies, the application has to supply a video decoder. Java, encrypted or signed binary files, and the nodes of later phases are not supported yet.
+> The build instructions on this page are for the **X3D-v3.3** branch. Phases 0 to 6 and the first seven parts of Phase 7 are in place: the 132 nodes needed for the Interchange, Interactive, Immersive, CADInterchange and MedInterchange profiles, 95 more nodes of the Full profile, including cube maps, followers, pick sensors, layers, layouts, geospatial nodes, NURBS, humanoid animation, particles and rigid body physics, GLSL shaders, volume rendering, prototypes, the Scene Access Interface (SAI) for C++, and ECMAScript in _Script_ nodes. X3D files can be read and written in the XML (_.x3d_), Classic VRML (_.x3dv_) and compressed binary (_.x3db_) encodings, and Inventor and VRML97 scenes can be converted to X3D. For movies, the application has to supply a video decoder. Java, encrypted or signed binary files, and the nodes of later phases are not supported yet.
 
 ## Testing
 
@@ -87,6 +87,7 @@ The source tree will be cloned into the _coin_ directory. Also, the branch will 
 |---|---|---|
 | **HAVE_X3D** | OFF | Set to ON to include X3D support. |
 | **HAVE_X3D_SCRIPTING** | OFF | Set to ON to run ECMAScript in X3D scenes. Needs **HAVE_X3D** and [QuickJS-ng](#scripting-with-quickjs-ng). |
+| **HAVE_X3D_PHYSICS** | OFF | Set to ON to simulate rigid bodies in X3D scenes. Needs **HAVE_X3D** and [ODE](#rigid-body-physics-with-ode). |
 | **HAVE_VRML97** | ON | X3D does not depend on VRML97. Add **-DHAVE_VRML97=OFF** to build X3D without it. |
 | **COIN_BUILD_TESTS** | ON | Builds the test suite. Add **-DCOIN_BUILD_TESTS=OFF** for a faster build without the tests. |
 
@@ -104,6 +105,20 @@ sudo cmake --install quickjs_build
 `````
 
 Then add **-DHAVE_X3D_SCRIPTING=ON** to the _cmake_ command which creates the Coin build directory. If QuickJS-ng is installed in another place, also add **-DCMAKE_PREFIX_PATH=** with that directory.
+
+## Rigid Body Physics with ODE
+
+Rigid bodies in X3D scenes are simulated by the [Open Dynamics Engine](https://www.ode.org) (ODE). It is only needed with **HAVE_X3D_PHYSICS**. Without this option, the physics nodes can be read, drawn and written, but the bodies do not move. Version 0.16.2 has been tested, on Linux.
+
+On Ubuntu 24.04, install it with:
+
+`````
+sudo apt install libode-dev
+`````
+
+Then add **-DHAVE_X3D_PHYSICS=ON** to the _cmake_ command which creates the Coin build directory. If ODE is installed in another place, also add **-DCMAKE_PREFIX_PATH=** with that directory.
+
+ODE is not part of Coin. It can be used under a BSD license, which requires that its copyright notice is included with programs which are distributed with it.
 
 ## Linux Build Instructions
 
