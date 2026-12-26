@@ -7,7 +7,7 @@ All 233 nodes of X3D 3.3 can be used: those of the Immersive, CADInterchange and
 ## Results at a glance
 
 - All X3D tests pass: 122, or 131 with scripting, physics and distributed simulation. With VRML97 off, the one which converts VRML97 scenes is skipped.
-- All 761 scenes of the Web3D conformance archive were read and drawn without a crash. 760 were compared with the pictures of the archive. See [Conformance scenes](#conformance-scenes).
+- All 761 scenes of the Web3D conformance archive were read and drawn without a crash. 760 were compared with the pictures of the archive. See [Conformance scenes](#conformance-scenes), and [[X3D Version 3.3 Conformance]] for the result of each node and the known gaps.
 - In Phase 7, 601 conformance scenes were written and read back in all three encodings. 1,788 of the 1,803 results are the same as the original.
 - All 500 binary files from the conformance archive, which were made by another X3D tool, were read correctly.
 - 23 CAD scenes were drawn and looked at, and shaders were tried with 15 scenes made for another browser.
